@@ -44,14 +44,21 @@ public class MapActivity extends BaseActivity {
 
     @Override
     protected void onReady(@Nullable Bundle savedInstanceState) {
-        FakeData.init();
         setTitle(R.string.map_title);
-        final Ride next = FakeData.nextRide();
+        com.ridecrew.app.util.Ui.iconText((TextView) findViewById(R.id.btnMapOpen), R.drawable.ic_rc_route, 22);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        load(() -> repo().nextRide(System.currentTimeMillis()), this::show);
+    }
+
+    private void show(@Nullable final Ride next) {
         RideMapView map = findViewById(R.id.mapView);
         TextView title = findViewById(R.id.mapTitle);
         TextView subtitle = findViewById(R.id.mapSubtitle);
         View open = findViewById(R.id.btnMapOpen);
-        com.ridecrew.app.util.Ui.iconText((TextView) open, R.drawable.ic_rc_route, 22);
 
         List<RideMapView.Route> routes = new ArrayList<>();
         List<RideMapView.Rider> riders = new ArrayList<>();
@@ -60,6 +67,7 @@ public class MapActivity extends BaseActivity {
             subtitle.setText(R.string.map_no_ride_hint);
             open.setVisibility(View.GONE);
         } else {
+            open.setVisibility(View.VISIBLE);
             routes.add(new RideMapView.Route(FakeData.route(0.12f, 0.5f, 2.0f), true));
             riders.add(new RideMapView.Rider(getString(R.string.chat_you), 0.3f, 0.82f, true));
             title.setText(next.title);

@@ -1,7 +1,7 @@
 /*
  * Projet       : Viree
  * Fichier      : FakeData.java
- * Description  : Donnees fictives en memoire (amis, contacts, sorties, messages, historique, routes) pour la partie interfaces.
+ * Description  : Donnees d'exemple de la base (amis, contacts, sorties, messages, historique) et routes fictives.
  * Responsable(s) :
  *   - Nom Prénom
  */
@@ -16,14 +16,11 @@ import com.ridecrew.app.model.Ride;
 import com.ridecrew.app.model.RouteOption;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
- * Jeu de donnees fictives initialise directement dans le code, comme demande par le TP1.
- * Les listes sont modifiables : les ecrans les changent (ajout, suppression) puis rafraichissent leur adaptateur.
- * La base de donnees reelle sera branchee dans une etape ulterieure du projet.
+ * Donnees d'exemple inserees dans la base au premier lancement (voir Repository.seedIfNeeded), et valeurs fictives qui
+ * restent calculees dans le code : lieux proposes, routes candidates et traces des cartes.
  */
 public final class FakeData {
     public static final String MODE_FASTEST = "fastest";
@@ -35,41 +32,37 @@ public final class FakeData {
     private static final long HOUR = 3600_000L;
     private static final long DAY = 24 * HOUR;
 
-    public static final List<Friend> friends = new ArrayList<>();
-    public static final List<EmergencyContact> contacts = new ArrayList<>();
-    public static final List<Ride> rides = new ArrayList<>();
-    public static final List<HistoryEntry> history = new ArrayList<>();
-    public static final Map<Integer, List<ChatMessage>> messages = new HashMap<>();
     public static final String[] PLACES = {
             "Vallée de l’Ourika", "Désert d’Agafay", "Essaouira", "Imlil", "Tizi n’Tichka",
             "Cascades d’Ouzoud", "Oukaïmeden", "Asni", "Aït Ben Haddou"};
     public static final String[] START_POINTS = {
             "Ma position actuelle", "Marrakech, Guéliz", "Marrakech, Médina", "Aéroport de Marrakech"};
 
-    /** Autonomie de la moto, en km (modifiable depuis le profil). */
-    public static int fuelRangeKm = 100;
-
-    /** Identifiant de la sortie en cours (-1 si aucune) : sert aux reglages et a l'ecran Map. */
-    public static int activeRideId = -1;
-
-    private static boolean ready;
-
     private FakeData() { }
 
-    public static synchronized void init() {
-        if (ready) return;
-        ready = true;
-        long now = System.currentTimeMillis();
+    static List<Friend> sampleFriends() {
+        List<Friend> friends = new ArrayList<>();
+        friends.add(new Friend("Yassine", "yassine_r", "Marrakech", "212661112233", Friend.FRIEND));
+        friends.add(new Friend("Sara", "sara_m", "Casablanca", "212662223344", Friend.FRIEND));
+        friends.add(new Friend("Omar", "omar99", "Marrakech", "212663334455", Friend.FRIEND));
+        friends.add(new Friend("Layla", "layla_b", "Rabat", "212664445566", Friend.FRIEND));
+        friends.add(new Friend("Nadia", "nadia_k", "Agadir", "212665556677", Friend.REQUEST_RECEIVED));
+        // Annuaire : motards que l'on peut trouver par la recherche.
+        friends.add(new Friend("Karim", "karim_t", "Fès", "212666667788", Friend.NONE));
+        friends.add(new Friend("Meriem", "meriem_a", "Tanger", "212667778899", Friend.NONE));
+        friends.add(new Friend("Hamza", "hamza_s", "Ouarzazate", "212668889900", Friend.NONE));
+        return friends;
+    }
 
-        friends.add(new Friend("Yassine", "yassine_r", "Marrakech", Friend.FRIEND));
-        friends.add(new Friend("Sara", "sara_m", "Casablanca", Friend.FRIEND));
-        friends.add(new Friend("Omar", "omar99", "Marrakech", Friend.FRIEND));
-        friends.add(new Friend("Layla", "layla_b", "Rabat", Friend.FRIEND));
-        friends.add(new Friend("Nadia", "nadia_k", "Agadir", Friend.REQUEST_RECEIVED));
-
+    static List<EmergencyContact> sampleContacts() {
+        List<EmergencyContact> contacts = new ArrayList<>();
         contacts.add(new EmergencyContact("Maman", "+212 661 234 567", true));
         contacts.add(new EmergencyContact("Frère", "+212 662 345 678", false));
+        return contacts;
+    }
 
+    static List<Ride> sampleRides(long now) {
+        List<Ride> rides = new ArrayList<>();
         Ride r1 = new Ride(1, "Sortie à l’aube vers l’Ourika", atHour(now, 2, 7, 30), MODE_MOUNTAIN,
                 "Marrakech", "Vallée de l’Ourika");
         r1.meetingPoint = "Station-service, route de l’Ourika";
@@ -103,19 +96,28 @@ public final class FakeData {
         r3.members.add(new Member("Moi", Member.ROLE_LEADER, Member.ACCEPTED, true));
         r3.members.add(new Member("Layla", Member.ROLE_MEMBER, Member.ACCEPTED, false));
         rides.add(r3);
+        return rides;
+    }
 
+    static List<ChatMessage> sampleMessages(long now) {
         List<ChatMessage> chat = new ArrayList<>();
-        chat.add(new ChatMessage(ChatMessage.SYSTEM, "", "Groupe créé", now - 5 * HOUR, false));
-        chat.add(new ChatMessage(ChatMessage.TEXT, "Yassine", "On se retrouve à la station-service sur la route de l’Ourika ?", now - 4 * HOUR, false));
-        chat.add(new ChatMessage(ChatMessage.TEXT, "Sara", "Ça me va. Je serai là 10 minutes en avance.", now - 3 * HOUR, false));
-        chat.add(new ChatMessage(ChatMessage.SYSTEM, "", "Sara a confirmé sa présence", now - 2 * HOUR, false));
-        chat.add(new ChatMessage(ChatMessage.TEXT, "Vous", "À tout à l’heure.", now - HOUR, true));
-        messages.put(1, chat);
-        messages.put(2, new ArrayList<>(java.util.Collections.singletonList(
-                new ChatMessage(ChatMessage.SYSTEM, "", "Groupe créé", now - 2 * HOUR, false))));
-        messages.put(3, new ArrayList<>(java.util.Collections.singletonList(
-                new ChatMessage(ChatMessage.SYSTEM, "", "Groupe créé", now - HOUR, false))));
+        chat.add(message(1, new ChatMessage(ChatMessage.SYSTEM, "", "Groupe créé", now - 5 * HOUR, false)));
+        chat.add(message(1, new ChatMessage(ChatMessage.TEXT, "Yassine", "On se retrouve à la station-service sur la route de l’Ourika ?", now - 4 * HOUR, false)));
+        chat.add(message(1, new ChatMessage(ChatMessage.TEXT, "Sara", "Ça me va. Je serai là 10 minutes en avance.", now - 3 * HOUR, false)));
+        chat.add(message(1, new ChatMessage(ChatMessage.SYSTEM, "", "Sara a confirmé sa présence", now - 2 * HOUR, false)));
+        chat.add(message(1, new ChatMessage(ChatMessage.TEXT, "Vous", "À tout à l’heure.", now - HOUR, true)));
+        chat.add(message(2, new ChatMessage(ChatMessage.SYSTEM, "", "Groupe créé", now - 2 * HOUR, false)));
+        chat.add(message(3, new ChatMessage(ChatMessage.SYSTEM, "", "Groupe créé", now - HOUR, false)));
+        return chat;
+    }
 
+    private static ChatMessage message(int rideId, ChatMessage m) {
+        m.rideId = rideId;
+        return m;
+    }
+
+    static List<HistoryEntry> sampleHistory(long now) {
+        List<HistoryEntry> history = new ArrayList<>();
         HistoryEntry h1 = new HistoryEntry("Boucle du Tizi n’Tichka", MODE_CURVY, now - 6 * DAY, 142.5, 205, 96, route(0.12f, 1.3f, 2.2f));
         h1.stars = 5;
         h1.surface = "good";
@@ -123,6 +125,7 @@ public final class FakeData {
         history.add(h1);
         history.add(new HistoryEntry("Coucher de soleil au lac Takerkoust", MODE_FASTEST, now - 13 * DAY, 58.2, 70, 112, route(0.05f, 0.6f, 1.1f)));
         history.add(new HistoryEntry("Journée gravel à Imlil", MODE_OFFROAD, now - 27 * DAY, 96.8, 190, 64, route(0.16f, 2.1f, 3.3f)));
+        return history;
     }
 
     private static long atHour(long now, int daysAhead, int hour, int minute) {
@@ -133,30 +136,6 @@ public final class FakeData {
         c.set(java.util.Calendar.SECOND, 0);
         c.set(java.util.Calendar.MILLISECOND, 0);
         return c.getTimeInMillis();
-    }
-
-    public static Ride rideById(int id) {
-        for (Ride r : rides) if (r.id == id) return r;
-        return rides.isEmpty() ? null : rides.get(0);
-    }
-
-    /** Sortie confirmee a venir la plus proche (ou null). */
-    public static Ride nextRide() {
-        Ride best = null;
-        for (Ride r : rides) {
-            if (r.invitation) continue;
-            if (best == null || r.startMillis < best.startMillis) best = r;
-        }
-        return best;
-    }
-
-    public static List<ChatMessage> messagesFor(int rideId) {
-        List<ChatMessage> list = messages.get(rideId);
-        if (list == null) {
-            list = new ArrayList<>();
-            messages.put(rideId, list);
-        }
-        return list;
     }
 
     /** Trace sinueuse normalisee (0..1) du bas gauche vers le haut droite, utilisee pour les cartes fictives. */

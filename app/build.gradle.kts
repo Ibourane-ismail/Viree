@@ -16,6 +16,13 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
+
+        // Schema de la base exporte dans app/schemas : sert a ecrire les migrations des prochaines versions.
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments["room.schemaLocation"] = "$projectDir/schemas"
+            }
+        }
     }
 
     buildTypes {
@@ -40,4 +47,6 @@ dependencies {
     implementation(libs.androidx.activity)
     implementation(libs.androidx.core)
     implementation(libs.androidx.dynamicanimation)
+    implementation(libs.androidx.room.runtime)
+    annotationProcessor(libs.androidx.room.compiler)
 }

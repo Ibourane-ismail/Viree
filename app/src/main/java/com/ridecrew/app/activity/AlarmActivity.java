@@ -22,10 +22,12 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 
 import com.ridecrew.app.R;
-import com.ridecrew.app.data.FakeData;
+import com.ridecrew.app.data.Repository;
 import com.ridecrew.app.model.ChatMessage;
 import com.ridecrew.app.model.Member;
 import com.ridecrew.app.model.Ride;
+import com.ridecrew.app.receiver.AlarmReceiver;
+import com.ridecrew.app.util.AlarmScheduler;
 import com.ridecrew.app.util.AlertSound;
 import com.ridecrew.app.util.Extras;
 import com.ridecrew.app.util.Fmt;
@@ -43,16 +45,12 @@ public class AlarmActivity extends BaseActivity {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private AlertSound sound;
-    private Ride ride;
+    private int rideId;
     private boolean answered;
 
     private final Runnable timeout = () -> {
         if (answered) return;
-        answered = true;
-        stopAlarm();
-        Member me = ride.me();
-        if (me != null) me.status = Member.MISSED;
-        FakeData.messagesFor(ride.id).add(new ChatMessage(ChatMessage.SYSTEM, "", getString(R.string.alarm_missed_message), System.currentTimeMillis(), false));
+        answer(Member.MISSED, R.string.alarm_missed_message);
         Ui.toast(this, R.string.alarm_missed_toast);
         finish();
     };
@@ -72,11 +70,24 @@ public class AlarmActivity extends BaseActivity {
         com.ridecrew.app.util.Ui.showOverLockScreen(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
 
-        FakeData.init();
-        ride = FakeData.rideById(getIntent().getIntExtra(Extras.RIDE_ID, 1));
+        rideId = getIntent().getIntExtra(Extras.RIDE_ID, -1);
+        // L'alarme sonne tout de suite ; les details de la sortie arrivent de la base juste apres.
+        sound = new AlertSound(this);
+        sound.start(false);
+        handler.postDelayed(timeout, TIMEOUT_MS);
+        load(() -> repo().ride(rideId), this::show);
+    }
+
+    private void show(@Nullable Ride ride) {
+        if (ride == null) {
+            stopAlarm();
+            AlarmReceiver.clearNotification(this, rideId);
+            closeMissingRide();
+            return;
+        }
         ((TextView) findViewById(R.id.alarmClock)).setText(Fmt.time(ride.startMillis));
         ((TextView) findViewById(R.id.alarmTitle)).setText(ride.title);
-        buildStatusTable();
+        buildStatusTable(ride);
 
         SlideToConfirmView slide = findViewById(R.id.slideConfirm);
         slide.setOnConfirmedListener(this::confirm);
@@ -84,24 +95,31 @@ public class AlarmActivity extends BaseActivity {
                 .setTitle(R.string.alarm_cant_title)
                 .setMessage(R.string.alarm_cant_message)
                 .setPositiveButton(R.string.alarm_cant, (d, w) -> {
-                    answered = true;
-                    stopAlarm();
-                    Member me = ride.me();
-                    if (me != null) me.status = Member.DECLINED;
-                    FakeData.messagesFor(ride.id).add(new ChatMessage(ChatMessage.SYSTEM, "", getString(R.string.alarm_declined_message), System.currentTimeMillis(), false));
+                    if (answered) return;
+                    answer(Member.DECLINED, R.string.alarm_declined_message);
+                    AlarmScheduler.cancel(this, rideId);
                     finish();
                 })
                 .setNegativeButton(R.string.action_cancel, null)
                 ));
-
         Motion.pulse(findViewById(R.id.alarmClock), 1.02f, 1400);
-        sound = new AlertSound(this);
-        sound.start(false);
-        handler.postDelayed(timeout, TIMEOUT_MS);
     }
 
-    /** Tableau (TableLayout) des statuts : une ligne par membre, mise a jour apres chaque confirmation. */
-    private void buildStatusTable() {
+    /** Arrete l'alarme, retire sa notification et enregistre la reponse avec un message dans le chat. */
+    private void answer(String status, int messageRes) {
+        answered = true;
+        stopAlarm();
+        AlarmReceiver.clearNotification(this, rideId);
+        final Repository repo = repo();
+        final ChatMessage message = ChatMessage.system(getString(messageRes));
+        repo.run(() -> {
+            repo.setMyStatus(rideId, status);
+            repo.addMessage(rideId, message);
+        });
+    }
+
+    /** Tableau (TableLayout) des statuts : une ligne par membre. */
+    private void buildStatusTable(Ride ride) {
         TableLayout table = findViewById(R.id.statusTable);
         table.removeAllViews();
         for (Member m : ride.members) {
@@ -122,14 +140,9 @@ public class AlarmActivity extends BaseActivity {
 
     private void confirm() {
         if (answered) return;
-        answered = true;
-        stopAlarm();
-        Member me = ride.me();
-        if (me != null) me.status = Member.CONFIRMED;
-        FakeData.messagesFor(ride.id).add(new ChatMessage(ChatMessage.SYSTEM, "", getString(R.string.alarm_confirmed_message), System.currentTimeMillis(), false));
-        buildStatusTable();
+        answer(Member.CONFIRMED, R.string.alarm_confirmed_message);
         Intent intent = new Intent(this, PreRideCheckActivity.class);
-        intent.putExtra(Extras.RIDE_ID, ride.id);
+        intent.putExtra(Extras.RIDE_ID, rideId);
         startActivity(intent);
         finish();
     }

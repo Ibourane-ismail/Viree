@@ -25,7 +25,7 @@ import java.util.List;
 
 /**
  * Chaque ligne montre un motard. Selon sa relation (ami, demande recue, demande envoyee, bloque) la ligne propose
- * un bouton principal (Accept, Unblock...) et le bouton "..." ouvre un PopupMenu.
+ * ses boutons (Accepter et Refuser, Ajouter, Debloquer) et le bouton "..." ouvre un PopupMenu.
  */
 public class FriendAdapter extends ArrayAdapter<Friend> {
 
@@ -34,6 +34,9 @@ public class FriendAdapter extends ArrayAdapter<Friend> {
         void onMore(View anchor, Friend friend);
 
         void onPrimary(Friend friend);
+
+        /** Refuse une demande recue. */
+        void onDecline(Friend friend);
     }
 
     private final Listener listener;
@@ -55,12 +58,13 @@ public class FriendAdapter extends ArrayAdapter<Friend> {
         TextView info = row.findViewById(R.id.friendInfo);
         Button primary = row.findViewById(R.id.friendPrimary);
         View more = row.findViewById(R.id.friendMore);
+        boolean request = f.relation == Friend.REQUEST_RECEIVED;
+        row.findViewById(R.id.friendRequestActions).setVisibility(request ? View.VISIBLE : View.GONE);
         String city = f.city.isEmpty() ? "" : " · " + f.city;
         switch (f.relation) {
             case Friend.REQUEST_RECEIVED:
                 info.setText(getContext().getString(R.string.friends_wants, f.username));
-                primary.setVisibility(View.VISIBLE);
-                primary.setText(R.string.action_accept);
+                primary.setVisibility(View.GONE);   // Accepter et Refuser sont sous le texte
                 more.setVisibility(View.GONE);
                 break;
             case Friend.REQUEST_SENT:
@@ -88,6 +92,12 @@ public class FriendAdapter extends ArrayAdapter<Friend> {
         }
         primary.setOnClickListener(v -> listener.onPrimary(f));
         com.ridecrew.app.util.Motion.pressable(primary);
+        View accept = row.findViewById(R.id.friendAccept);
+        View decline = row.findViewById(R.id.friendDecline);
+        accept.setOnClickListener(v -> listener.onPrimary(f));
+        decline.setOnClickListener(v -> listener.onDecline(f));
+        com.ridecrew.app.util.Motion.pressable(accept);
+        com.ridecrew.app.util.Motion.pressable(decline);
         more.setOnClickListener(v -> listener.onMore(v, f));
         return row;
     }

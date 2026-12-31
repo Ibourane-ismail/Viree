@@ -25,7 +25,7 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.ridecrew.app.R;
 import com.ridecrew.app.adapter.ContactAdapter;
-import com.ridecrew.app.data.FakeData;
+import com.ridecrew.app.data.Repository;
 import com.ridecrew.app.model.EmergencyContact;
 import com.ridecrew.app.util.BottomNav;
 import com.ridecrew.app.util.Extras;
@@ -33,13 +33,15 @@ import com.ridecrew.app.util.Prefs;
 import com.ridecrew.app.util.Ui;
 import com.ridecrew.app.view.NonScrollListView;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Gere de 1 a 5 contacts d'urgence. Dans le parcours d'inscription (extra ONBOARDING) l'enregistrement
  * enchaine sur l'ecran du profil ; sinon il revient a l'ecran precedent.
  */
 public class EmergencyContactsActivity extends BaseActivity {
-    private static final int MAX_CONTACTS = 5;
-
+    private final List<EmergencyContact> contacts = new ArrayList<>();
     private boolean onboarding;
     private ContactAdapter adapter;
     private View emptyView;
@@ -69,7 +71,6 @@ public class EmergencyContactsActivity extends BaseActivity {
 
     @Override
     protected void onReady(@Nullable Bundle savedInstanceState) {
-        FakeData.init();
         onboarding = onboardingFlag();
         setTitle(R.string.contacts_title);
 
@@ -79,7 +80,7 @@ public class EmergencyContactsActivity extends BaseActivity {
         inputPhone = findViewById(R.id.inputContactPhone);
         NonScrollListView list = findViewById(R.id.contactsList);
 
-        adapter = new ContactAdapter(this, FakeData.contacts, this::showContactMenu);
+        adapter = new ContactAdapter(this, contacts, this::showContactMenu);
         list.setAdapter(adapter);
         // Selection d'un element : on affiche ses informations dans un AlertDialog.
         list.setOnItemClickListener((parent, view, position, id) -> showInfo(adapter.getItem(position)));
@@ -113,7 +114,7 @@ public class EmergencyContactsActivity extends BaseActivity {
         notes.setText(Prefs.getString(this, "medical_notes", ""));
 
         findViewById(R.id.btnSave).setOnClickListener(v -> {
-            if (FakeData.contacts.isEmpty()) {
+            if (contacts.isEmpty()) {
                 Ui.toast(this, R.string.contacts_need_one);
                 return;
             }
@@ -130,11 +131,15 @@ public class EmergencyContactsActivity extends BaseActivity {
         refresh();
     }
 
-    /** Met a jour l'affichage apres toute modification de la liste. */
+    /** Relit les contacts et met a jour l'affichage, apres toute modification. */
     private void refresh() {
-        adapter.notifyDataSetChanged();
-        emptyView.setVisibility(FakeData.contacts.isEmpty() ? View.VISIBLE : View.GONE);
-        addCard.setVisibility(FakeData.contacts.size() >= MAX_CONTACTS ? View.GONE : View.VISIBLE);
+        load(() -> repo().contacts(), loaded -> {
+            contacts.clear();
+            contacts.addAll(loaded);
+            adapter.notifyDataSetChanged();
+            emptyView.setVisibility(contacts.isEmpty() ? View.VISIBLE : View.GONE);
+            addCard.setVisibility(contacts.size() >= Repository.MAX_CONTACTS ? View.GONE : View.VISIBLE);
+        });
     }
 
     private void addFromForm() {
@@ -151,13 +156,10 @@ public class EmergencyContactsActivity extends BaseActivity {
     }
 
     private void addContact(String name, String phone) {
-        if (FakeData.contacts.size() >= MAX_CONTACTS) {
-            Ui.toast(this, R.string.contacts_max);
-            return;
-        }
-        boolean first = FakeData.contacts.isEmpty();
-        FakeData.contacts.add(new EmergencyContact(name, phone, first));
-        refresh();
+        load(() -> repo().addContact(name, phone), added -> {
+            if (!added) Ui.toast(this, R.string.contacts_max);
+            refresh();
+        });
     }
 
     /** Lit le nom et le numero du contact choisi dans le selecteur systeme (une seule ligne, sans READ_CONTACTS). */
@@ -178,7 +180,8 @@ public class EmergencyContactsActivity extends BaseActivity {
         menu.getMenu().findItem(R.id.action_make_primary).setVisible(!contact.primary);
         menu.setOnMenuItemClickListener(item -> {
             if (item.getItemId() == R.id.action_make_primary) {
-                for (EmergencyContact c : FakeData.contacts) c.primary = (c == contact);
+                final Repository repo = repo();
+                repo.run(() -> repo.makePrimary(contact.id));
                 refresh();
                 return true;
             } else if (item.getItemId() == R.id.action_remove_contact) {
@@ -195,11 +198,8 @@ public class EmergencyContactsActivity extends BaseActivity {
                 .setTitle(getString(R.string.contacts_remove_title, contact.name))
                 .setMessage(R.string.contacts_remove_message)
                 .setPositiveButton(R.string.action_remove, (d, w) -> {
-                    FakeData.contacts.remove(contact);
-                    // Il doit toujours rester un contact principal.
-                    boolean hasPrimary = false;
-                    for (EmergencyContact c : FakeData.contacts) hasPrimary |= c.primary;
-                    if (!hasPrimary && !FakeData.contacts.isEmpty()) FakeData.contacts.get(0).primary = true;
+                    final Repository repo = repo();
+                    repo.run(() -> repo.removeContact(contact.id));
                     refresh();
                 })
                 .setNegativeButton(R.string.action_cancel, null)
@@ -217,14 +217,14 @@ public class EmergencyContactsActivity extends BaseActivity {
     }
 
     private void showTestAlert() {
-        if (FakeData.contacts.isEmpty()) {
+        if (contacts.isEmpty()) {
             Ui.toast(this, R.string.contacts_need_one);
             return;
         }
         String message = getString(R.string.contacts_test_message, Prefs.userName(this));
         Ui.show(new AlertDialog.Builder(this)
                 .setTitle(R.string.contacts_test_title)
-                .setMessage(getString(R.string.contacts_test_body, FakeData.contacts.size(), message))
+                .setMessage(getString(R.string.contacts_test_body, contacts.size(), message))
                 .setPositiveButton(R.string.action_ok, null)
                 );
     }

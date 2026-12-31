@@ -15,14 +15,22 @@ import android.widget.ListView;
 public class NonScrollListView extends ListView {
     public NonScrollListView(Context context) {
         super(context);
+        init();
     }
 
     public NonScrollListView(Context context, AttributeSet attrs) {
         super(context, attrs);
+        init();
     }
 
     public NonScrollListView(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
+        init();
+    }
+
+    /** Remplie apres l'ouverture de l'ecran, la liste prendrait le focus et ferait defiler la page jusqu'a elle. */
+    private void init() {
+        setFocusable(false);
     }
 
     @Override

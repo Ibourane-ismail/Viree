@@ -7,9 +7,6 @@
  */
 package com.ridecrew.app.activity;
 
-import android.app.AlarmManager;
-import android.app.PendingIntent;
-import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -29,14 +26,15 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.ridecrew.app.BuildConfig;
 import com.ridecrew.app.R;
-import com.ridecrew.app.data.FakeData;
-import com.ridecrew.app.receiver.AlarmReceiver;
+import com.ridecrew.app.model.Ride;
+import com.ridecrew.app.util.AlarmScheduler;
 import com.ridecrew.app.util.BottomNav;
 import com.ridecrew.app.util.Extras;
 import com.ridecrew.app.util.Prefs;
 import com.ridecrew.app.util.Ui;
 
 import java.util.Locale;
+import java.util.function.Consumer;
 
 /**
  * Reglages de confidentialite et de securite. « Partager ma position en direct » n'a de sens que pendant une sortie : hors sortie
@@ -60,7 +58,6 @@ public class SettingsActivity extends BaseActivity {
 
     @Override
     protected void onReady(@Nullable Bundle savedInstanceState) {
-        FakeData.init();
         setTitle(R.string.settings_title);
 
         Ui.iconText((TextView) findViewById(R.id.titlePrivacy), R.drawable.ic_rc_shield, 22);
@@ -68,7 +65,7 @@ public class SettingsActivity extends BaseActivity {
         Ui.iconText((TextView) findViewById(R.id.titleSafety), R.drawable.ic_rc_crash, 24);
         Ui.iconText((TextView) findViewById(R.id.titleDebug), R.drawable.ic_rc_settings, 22);
         ViewGroup privacy = findViewById(R.id.privacyContainer);
-        boolean rideActive = FakeData.activeRideId != -1;
+        boolean rideActive = repo().activeRideId != -1;
         ToggleButton share = addToggle(privacy, R.string.settings_share, rideActive ? R.string.settings_share_hint_active : R.string.settings_share_hint, Prefs.SHARE_LOCATION, true);
         share.setEnabled(rideActive);
         if (!rideActive) share.setChecked(false);
@@ -102,12 +99,12 @@ public class SettingsActivity extends BaseActivity {
                 intent.putExtra(Extras.CRASH_REASON, getString(R.string.crash_reason_default));
                 startActivity(intent);
             });
-            findViewById(R.id.btnTestAlarm).setOnClickListener(v -> scheduleTestAlarm());
-            findViewById(R.id.btnFakeRide).setOnClickListener(v -> {
+            findViewById(R.id.btnTestAlarm).setOnClickListener(v -> withNextRide(this::scheduleTestAlarm));
+            findViewById(R.id.btnFakeRide).setOnClickListener(v -> withNextRide(ride -> {
                 Intent intent = new Intent(this, LiveRideActivity.class);
-                intent.putExtra(Extras.RIDE_ID, 1);
+                intent.putExtra(Extras.RIDE_ID, ride.id);
                 startActivity(intent);
-            });
+            }));
         }
     }
 
@@ -170,15 +167,17 @@ public class SettingsActivity extends BaseActivity {
                 );
     }
 
-    /** Debug : programme l'alarme de la sortie n°1 dans une minute avec AlarmManager.setAlarmClock. */
-    private void scheduleTestAlarm() {
-        AlarmManager alarms = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
-        Intent fire = new Intent(this, AlarmReceiver.class);
-        fire.putExtra(Extras.RIDE_ID, 1);
-        PendingIntent operation = PendingIntent.getBroadcast(this, 1, fire, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        PendingIntent show = PendingIntent.getActivity(this, 2, new Intent(this, HomeActivity.class), PendingIntent.FLAG_IMMUTABLE);
-        long at = System.currentTimeMillis() + 60_000L;
-        alarms.setAlarmClock(new AlarmManager.AlarmClockInfo(at, show), operation);
-        Ui.toast(this, R.string.settings_alarm_scheduled);
+    /** Debug : les outils utilisent la prochaine sortie ; s'il n'y en a pas, on le dit. */
+    private void withNextRide(Consumer<Ride> action) {
+        load(() -> repo().nextRide(System.currentTimeMillis()), ride -> {
+            if (ride == null) Ui.toast(this, R.string.settings_no_ride);
+            else action.accept(ride);
+        });
+    }
+
+    /** Debug : fait sonner l'alarme de la prochaine sortie dans une minute, sans toucher a sa vraie alarme. */
+    private void scheduleTestAlarm(Ride ride) {
+        boolean exact = AlarmScheduler.scheduleTest(this, ride.id, System.currentTimeMillis() + 60_000L);
+        Ui.toast(this, exact ? R.string.settings_alarm_scheduled : R.string.settings_alarm_inexact);
     }
 }

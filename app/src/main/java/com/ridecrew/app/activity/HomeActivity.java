@@ -19,10 +19,11 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.ridecrew.app.R;
 import com.ridecrew.app.adapter.RideAdapter;
-import com.ridecrew.app.data.FakeData;
+import com.ridecrew.app.data.Repository;
 import com.ridecrew.app.model.ChatMessage;
 import com.ridecrew.app.model.Member;
 import com.ridecrew.app.model.Ride;
+import com.ridecrew.app.util.AlarmScheduler;
 import com.ridecrew.app.util.BottomNav;
 import com.ridecrew.app.util.Extras;
 import com.ridecrew.app.util.Fmt;
@@ -33,8 +34,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Accueil de l'application. Les donnees viennent de {@link FakeData}. Accepter ou refuser une invitation modifie
- * les listes puis rafraichit les adaptateurs. Ouvre le detail d'une sortie avec putExtra(RIDE_ID).
+ * Accueil de l'application. Les sorties viennent de la base de donnees. Accepter ou refuser une invitation la modifie
+ * puis rafraichit les adaptateurs. Ouvre le detail d'une sortie avec putExtra(RIDE_ID).
  */
 public class HomeActivity extends BaseActivity {
     private final List<Ride> invitations = new ArrayList<>();
@@ -60,7 +61,6 @@ public class HomeActivity extends BaseActivity {
 
     @Override
     protected void onReady(@Nullable Bundle savedInstanceState) {
-        FakeData.init();
         setTitle(R.string.home_title);
         if (getSupportActionBar() != null) getSupportActionBar().setDisplayShowTitleEnabled(false);   // le grand titre est dans la page
         ((TextView) findViewById(R.id.homeGreeting)).setText(R.string.home_greeting);
@@ -97,12 +97,18 @@ public class HomeActivity extends BaseActivity {
     }
 
     private void refresh() {
+        load(() -> repo().homeRides(System.currentTimeMillis()), this::show);
+    }
+
+    /** Les sorties sont triees par date : la premiere qui n'est pas une invitation est la prochaine. */
+    private void show(List<Ride> rides) {
         invitations.clear();
         upcoming.clear();
-        next = FakeData.nextRide();
-        for (Ride r : FakeData.rides) {
+        next = null;
+        for (Ride r : rides) {
             if (r.invitation) invitations.add(r);
-            else if (r != next) upcoming.add(r);
+            else if (next == null) next = r;
+            else upcoming.add(r);
         }
         invitationAdapter.notifyDataSetChanged();
         upcomingAdapter.notifyDataSetChanged();
@@ -141,11 +147,14 @@ public class HomeActivity extends BaseActivity {
     }
 
     private void answerInvitation(final Ride ride, boolean accepted) {
+        final Repository repo = repo();
         if (accepted) {
             ride.invitation = false;
             Member me = ride.me();
             if (me != null) me.status = Member.ACCEPTED;
-            FakeData.messagesFor(ride.id).add(new ChatMessage(ChatMessage.SYSTEM, "", getString(R.string.chat_system_joined), System.currentTimeMillis(), false));
+            final ChatMessage joined = ChatMessage.system(getString(R.string.chat_system_joined));
+            repo.run(() -> repo.acceptInvitation(ride.id, joined));
+            AlarmScheduler.schedule(this, ride);
             Ui.toast(this, getString(R.string.home_accepted, ride.title));
             refresh();
         } else {
@@ -153,7 +162,7 @@ public class HomeActivity extends BaseActivity {
                     .setTitle(R.string.home_decline_title)
                     .setMessage(getString(R.string.home_decline_message, ride.title))
                     .setPositiveButton(R.string.action_decline, (d, w) -> {
-                        FakeData.rides.remove(ride);
+                        repo.run(() -> repo.deleteRide(ride.id));
                         Ui.toast(this, R.string.home_declined);
                         refresh();
                     })

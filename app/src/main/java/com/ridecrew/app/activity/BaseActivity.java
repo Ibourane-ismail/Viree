@@ -1,7 +1,7 @@
 /*
  * Projet       : Viree
  * Fichier      : BaseActivity.java
- * Description  : Activite de base : barres systeme transparentes (edge to edge), degrade de fond, Toolbar, marges et barre du bas.
+ * Description  : Activite de base : barres systeme transparentes (edge to edge), degrade de fond, Toolbar, marges, barre du bas et lecture asynchrone de la base.
  * Responsable(s) :
  *   - Nom Prénom
  */
@@ -24,9 +24,15 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.ridecrew.app.R;
+import com.ridecrew.app.RideCrewApp;
+import com.ridecrew.app.data.Repository;
 import com.ridecrew.app.util.BottomNav;
 import com.ridecrew.app.util.Motion;
+import com.ridecrew.app.util.Ui;
 import com.ridecrew.app.view.GradientBackground;
+
+import java.util.concurrent.Callable;
+import java.util.function.Consumer;
 
 /**
  * Toutes les activites de RideCrew heritent de cette classe. Elle applique le design commun :
@@ -54,6 +60,23 @@ public abstract class BaseActivity extends AppCompatActivity {
     /** Onglet a surligner dans la barre du bas, ou {@link BottomNav#NONE} si l'ecran n'a pas de barre. */
     protected int bottomTab() {
         return BottomNav.NONE;
+    }
+
+    protected Repository repo() {
+        return RideCrewApp.repository(this);
+    }
+
+    /** Lit la base en arriere-plan puis affiche le resultat, sauf si l'ecran a ete ferme entre-temps. */
+    protected <T> void load(Callable<T> query, Consumer<T> show) {
+        repo().load(query, result -> {
+            if (!isFinishing() && !isDestroyed()) show.accept(result);
+        });
+    }
+
+    /** La sortie demandee n'existe plus (annulee, quittee) : on previent et on ferme l'ecran. */
+    protected void closeMissingRide() {
+        Ui.toast(this, R.string.ride_gone);
+        finish();
     }
 
     @Override

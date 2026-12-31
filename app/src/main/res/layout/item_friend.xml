@@ -2,7 +2,7 @@
 <!--
   Projet       : Viree
   Fichier      : item_friend.xml
-  Description  : Ligne de la liste d'amis : avatar (initiale), nom, pseudo, ville et bouton de menu contextuel.
+  Description  : Ligne de la liste d'amis : avatar (initiale), nom, pseudo, ville, reponse a une demande et bouton de menu contextuel.
   Responsable(s) :
     - Nom Prénom
 -->
@@ -45,6 +45,36 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp" />
+
+        <!-- Demande recue : accepter ou refuser -->
+        <LinearLayout
+            android:id="@+id/friendRequestActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_marginRight="10dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/friendAccept"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="5dp"
+                android:layout_weight="1"
+                android:minHeight="@dimen/touch_min"
+                android:text="@string/action_accept" />
+
+            <Button
+                android:id="@+id/friendDecline"
+                style="@style/Widget.RC.Button.Outline"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5dp"
+                android:layout_weight="1"
+                android:text="@string/action_decline" />
+        </LinearLayout>
     </LinearLayout>
 
     <Button

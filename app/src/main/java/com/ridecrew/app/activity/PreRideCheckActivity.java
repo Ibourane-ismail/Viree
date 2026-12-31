@@ -21,7 +21,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 
 import com.ridecrew.app.R;
-import com.ridecrew.app.data.FakeData;
+import com.ridecrew.app.data.Repository;
 import com.ridecrew.app.model.Member;
 import com.ridecrew.app.model.Ride;
 import com.ridecrew.app.util.Ui;
@@ -55,9 +55,17 @@ public class PreRideCheckActivity extends BaseActivity {
 
     @Override
     protected void onReady(@Nullable Bundle savedInstanceState) {
-        FakeData.init();
         setTitle(R.string.pre_title);
-        ride = FakeData.rideById(getIntent().getIntExtra(Extras.RIDE_ID, 1));
+        final int rideId = getIntent().getIntExtra(Extras.RIDE_ID, -1);
+        load(() -> repo().ride(rideId), this::show);
+    }
+
+    private void show(@Nullable Ride loaded) {
+        if (loaded == null) {
+            closeMissingRide();
+            return;
+        }
+        ride = loaded;
         helmet = findViewById(R.id.checkHelmet);
         jacket = findViewById(R.id.checkJacket);
         bike = findViewById(R.id.checkBike);
@@ -65,10 +73,11 @@ public class PreRideCheckActivity extends BaseActivity {
         bindWeather();
         bindBattery();
         double km = ride.distanceKm;
+        int range = Prefs.fuelRangeKm(this);
         TextView fuel = findViewById(R.id.fuelText);
-        fuel.setText(km > FakeData.fuelRangeKm * 0.8
-                ? getString(R.string.pre_fuel_warn, Fmt.km(km), FakeData.fuelRangeKm)
-                : getString(R.string.pre_fuel_ok, Fmt.km(km), FakeData.fuelRangeKm));
+        fuel.setText(km > range * 0.8
+                ? getString(R.string.pre_fuel_warn, Fmt.km(km), range)
+                : getString(R.string.pre_fuel_ok, Fmt.km(km), range));
 
         final TextView crashStatus = findViewById(R.id.crashStatus);
         ToggleButton crash = findViewById(R.id.toggleCrash);
@@ -134,7 +143,11 @@ public class PreRideCheckActivity extends BaseActivity {
 
     private void go() {
         Member me = ride.me();
-        if (me != null && !Member.DECLINED.equals(me.status)) me.status = Member.CONFIRMED;
+        if (me != null && !Member.DECLINED.equals(me.status)) {
+            final Repository repo = repo();
+            final int rideId = ride.id;
+            repo.run(() -> repo.setMyStatus(rideId, Member.CONFIRMED));
+        }
         Intent intent = new Intent(this, LiveRideActivity.class);
         intent.putExtra(Extras.RIDE_ID, ride.id);
         startActivity(intent);

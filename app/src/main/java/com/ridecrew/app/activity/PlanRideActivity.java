@@ -9,6 +9,7 @@ package com.ridecrew.app.activity;
 
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.SparseBooleanArray;
@@ -29,10 +30,12 @@ import androidx.annotation.Nullable;
 
 import com.ridecrew.app.R;
 import com.ridecrew.app.data.FakeData;
+import com.ridecrew.app.data.Repository;
 import com.ridecrew.app.model.ChatMessage;
 import com.ridecrew.app.model.Friend;
 import com.ridecrew.app.model.Member;
 import com.ridecrew.app.model.Ride;
+import com.ridecrew.app.util.AlarmScheduler;
 import com.ridecrew.app.util.BottomNav;
 import com.ridecrew.app.util.Extras;
 import com.ridecrew.app.util.Fmt;
@@ -50,7 +53,7 @@ import java.util.List;
 /**
  * Cree une sortie (party) : champs de saisie, choix de la date et de l'heure, mode de route en grille de cinq tuiles,
  * apercu des routes (activite RoutePreviewActivity, resultat renvoye par setResult) et selection des amis a inviter.
- * « Créer le groupe et envoyer les invitations » ajoute la sortie aux donnees fictives et ouvre le chat du groupe.
+ * « Créer le groupe et envoyer les invitations » enregistre la sortie dans la base, programme son alarme et ouvre le chat du groupe.
  */
 public class PlanRideActivity extends BaseActivity {
     private static final String STATE_MODE = "mode";
@@ -95,7 +98,6 @@ public class PlanRideActivity extends BaseActivity {
 
     @Override
     protected void onReady(@Nullable Bundle state) {
-        FakeData.init();
         setTitle(R.string.plan_title);
 
         // Date par defaut : demain a 08:00, ou la valeur sauvegardee avant une rotation d'ecran.
@@ -214,17 +216,19 @@ public class PlanRideActivity extends BaseActivity {
     }
 
     private void buildFriendList() {
-        pickable.clear();
-        List<String> names = new ArrayList<>();
-        for (Friend f : FakeData.friends) {
-            if (f.relation == Friend.FRIEND) {
-                pickable.add(f);
-                names.add(f.name + "  @" + f.username);
-            }
-        }
+        // L'adaptateur est pose tout de suite (vide) : le poser apres la lecture effacerait les choix restaures apres une rotation.
+        final ArrayAdapter<String> names = new ArrayAdapter<>(this, R.layout.item_friend_pick, new ArrayList<>());
         friendList.setChoiceMode(ListView.CHOICE_MODE_MULTIPLE);
-        friendList.setAdapter(new ArrayAdapter<>(this, R.layout.item_friend_pick, names));
-        findViewById(R.id.inviteEmpty).setVisibility(names.isEmpty() ? View.VISIBLE : View.GONE);
+        friendList.setAdapter(names);
+        load(() -> repo().friends(), all -> {
+            for (Friend f : all) {
+                if (f.relation == Friend.FRIEND) {
+                    pickable.add(f);
+                    names.add(f.name + "  @" + f.username);
+                }
+            }
+            findViewById(R.id.inviteEmpty).setVisibility(pickable.isEmpty() ? View.VISIBLE : View.GONE);
+        });
     }
 
     private void updateWhenButtons() {
@@ -242,15 +246,16 @@ public class PlanRideActivity extends BaseActivity {
     }
 
     private void createRide() {
+        final View create = findViewById(R.id.btnCreate);
+        if (!create.isEnabled()) return;     // double appui : le second clic peut deja etre en file d'attente
         String title = inputTitle.getText().toString().trim();
         String destination = inputDestination.getText().toString().trim();
         if (title.isEmpty()) { inputTitle.setError(getString(R.string.plan_error_title)); return; }
         if (destination.isEmpty()) { inputDestination.setError(getString(R.string.plan_error_destination)); return; }
         if (when.getTimeInMillis() <= System.currentTimeMillis()) { Ui.toast(this, R.string.plan_error_past); return; }
 
-        int id = 1;
-        for (Ride r : FakeData.rides) id = Math.max(id, r.id + 1);
-        Ride ride = new Ride(id, title, when.getTimeInMillis(), mode, spinnerStart.getSelectedItem().toString(), destination);
+        create.setEnabled(false);
+        final Ride ride = new Ride(0, title, when.getTimeInMillis(), mode, spinnerStart.getSelectedItem().toString(), destination);
         ride.meetingPoint = inputMeeting.getText().toString().trim().isEmpty() ? ride.startName : inputMeeting.getText().toString().trim();
         for (String line : inputStops.getText().toString().split("\n")) {
             if (!line.trim().isEmpty()) ride.stops.add(line.trim());
@@ -262,14 +267,19 @@ public class PlanRideActivity extends BaseActivity {
         for (int i = 0; i < pickable.size(); i++) {
             if (checked.get(i)) ride.members.add(new Member(pickable.get(i).name, Member.ROLE_MEMBER, Member.INVITED, false));
         }
-        FakeData.rides.add(ride);
-        FakeData.messagesFor(id).add(new ChatMessage(ChatMessage.SYSTEM, "", getString(R.string.plan_party_created, Prefs.userName(this)),
-                System.currentTimeMillis(), false));
-
-        Intent chat = new Intent(this, ChatActivity.class);
-        chat.putExtra(Extras.RIDE_ID, id);
-        startActivity(chat);
-        finish();
+        final Repository repo = repo();
+        final Context app = getApplicationContext();
+        final ChatMessage created = ChatMessage.system(getString(R.string.plan_party_created, Prefs.userName(this)));
+        load(() -> {
+            ride.id = repo.createRide(ride, created);
+            AlarmScheduler.schedule(app, ride);
+            return ride.id;
+        }, id -> {
+            Intent chat = new Intent(this, ChatActivity.class);
+            chat.putExtra(Extras.RIDE_ID, id);
+            startActivity(chat);
+            finish();
+        });
     }
 
     @Override

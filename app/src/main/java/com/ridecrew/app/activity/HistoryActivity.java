@@ -18,7 +18,7 @@ import androidx.annotation.Nullable;
 
 import com.ridecrew.app.R;
 import com.ridecrew.app.adapter.HistoryAdapter;
-import com.ridecrew.app.data.FakeData;
+import com.ridecrew.app.data.Repository;
 import com.ridecrew.app.model.HistoryEntry;
 import com.ridecrew.app.util.BottomNav;
 import com.ridecrew.app.util.Fmt;
@@ -27,7 +27,9 @@ import com.ridecrew.app.view.StarRatingView;
 import com.ridecrew.app.view.NonScrollListView;
 import com.ridecrew.app.view.RideMapView;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -36,6 +38,7 @@ import java.util.Locale;
  * et etoiles de 1 a 5, enregistrees pour plus tard.
  */
 public class HistoryActivity extends BaseActivity {
+    private final List<HistoryEntry> history = new ArrayList<>();
     private HistoryAdapter adapter;
 
     @Override
@@ -50,36 +53,48 @@ public class HistoryActivity extends BaseActivity {
 
     @Override
     protected void onReady(@Nullable Bundle savedInstanceState) {
-        FakeData.init();
         setTitle(R.string.history_title);
-        adapter = new HistoryAdapter(this, FakeData.history);
+        adapter = new HistoryAdapter(this, history);
         NonScrollListView list = findViewById(R.id.historyList);
         list.setAdapter(adapter);
         list.setOnItemClickListener((p, v, position, id) -> showDetail(position));
 
-        bindTotals();
-        findViewById(R.id.historyEmpty).setVisibility(FakeData.history.isEmpty() ? View.VISIBLE : View.GONE);
         Ui.iconText((TextView) findViewById(R.id.btnSaveRating), R.drawable.ic_rc_check, 20);
 
         final RadioGroup surface = findViewById(R.id.radioSurface);
         final RadioGroup traffic = findViewById(R.id.radioTraffic);
         final StarRatingView stars = findViewById(R.id.ratingStars);
-        if (!FakeData.history.isEmpty()) {
-            HistoryEntry last = FakeData.history.get(0);
-            surface.check("bad".equals(last.surface) ? R.id.surfaceBad : R.id.surfaceGood);
-            traffic.check("busy".equals(last.traffic) ? R.id.trafficBusy : R.id.trafficQuiet);
-            stars.setRating(last.stars);
-        }
+        load(() -> repo().history(), loaded -> {
+            history.clear();
+            history.addAll(loaded);
+            adapter.notifyDataSetChanged();
+            bindTotals();
+            findViewById(R.id.historyEmpty).setVisibility(history.isEmpty() ? View.VISIBLE : View.GONE);
+            if (!history.isEmpty()) {
+                HistoryEntry last = history.get(0);
+                surface.check("bad".equals(last.surface) ? R.id.surfaceBad : R.id.surfaceGood);
+                traffic.check("busy".equals(last.traffic) ? R.id.trafficBusy : R.id.trafficQuiet);
+                stars.setRating(last.stars);
+            }
+            if (getIntent().getBooleanExtra("rate_last", false)) {
+                final ScrollView scroll = findViewById(R.id.historyScroll);
+                final View rate = findViewById(R.id.rateTitle);
+                scroll.post(() -> scroll.smoothScrollTo(0, rate.getTop()));
+                Ui.toast(this, R.string.history_rate_prompt);
+            }
+        });
         findViewById(R.id.btnSaveRating).setOnClickListener(v -> {
-            if (FakeData.history.isEmpty()) {
+            if (history.isEmpty()) {
                 Ui.toast(this, R.string.history_nothing_to_rate);
                 return;
             }
-            HistoryEntry last = FakeData.history.get(0);
+            HistoryEntry last = history.get(0);
             last.surface = surface.getCheckedRadioButtonId() == R.id.surfaceBad ? "bad" : "good";
             last.traffic = traffic.getCheckedRadioButtonId() == R.id.trafficBusy ? "busy" : "quiet";
             last.stars = Math.max(1, (int) stars.getRating());
             stars.setRating(last.stars);
+            final Repository repo = repo();
+            repo.run(() -> repo.rate(last.id, last.stars, last.surface, last.traffic));
             Ui.toast(this, R.string.history_rating_saved);
         });
         findViewById(R.id.btnBackToRides).setOnClickListener(v -> {
@@ -88,25 +103,18 @@ public class HistoryActivity extends BaseActivity {
             startActivity(home);
             finish();
         });
-
-        if (getIntent().getBooleanExtra("rate_last", false)) {
-            final ScrollView scroll = findViewById(R.id.historyScroll);
-            final View rate = findViewById(R.id.rateTitle);
-            scroll.post(() -> scroll.smoothScrollTo(0, rate.getTop()));
-            Ui.toast(this, R.string.history_rate_prompt);
-        }
     }
 
     private void bindTotals() {
         double km = 0;
         double longest = 0;
         int minutes = 0;
-        for (HistoryEntry h : FakeData.history) {
+        for (HistoryEntry h : history) {
             km += h.distanceKm;
             minutes += h.durationMin;
             longest = Math.max(longest, h.distanceKm);
         }
-        com.ridecrew.app.util.Motion.countTo((TextView) findViewById(R.id.totalRides), FakeData.history.size(), 0);
+        com.ridecrew.app.util.Motion.countTo((TextView) findViewById(R.id.totalRides), history.size(), 0);
         com.ridecrew.app.util.Motion.countTo((TextView) findViewById(R.id.totalKm), (float) km, 0);
         com.ridecrew.app.util.Motion.countTo((TextView) findViewById(R.id.totalHours), (float) (minutes / 60.0), 1);
         com.ridecrew.app.util.Motion.countTo((TextView) findViewById(R.id.totalLongest), (float) longest, 0);
@@ -122,7 +130,7 @@ public class HistoryActivity extends BaseActivity {
     }
 
     private void showDetail(int position) {
-        HistoryEntry h = FakeData.history.get(position);
+        HistoryEntry h = history.get(position);
         adapter.setSelected(position);
         findViewById(R.id.historyDetail).setVisibility(View.VISIBLE);
         ((TextView) findViewById(R.id.detailTitle)).setText(h.title);

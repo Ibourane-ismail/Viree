@@ -22,6 +22,7 @@ import com.ridecrew.app.model.RouteOption;
 import com.ridecrew.app.util.BottomNav;
 import com.ridecrew.app.util.Extras;
 import com.ridecrew.app.util.Fmt;
+import com.ridecrew.app.util.Prefs;
 import com.ridecrew.app.view.RideMapView;
 
 import java.util.ArrayList;
@@ -99,10 +100,10 @@ public class RoutePreviewActivity extends BaseActivity {
         map.setRiders(pins);
 
         RouteOption r = options.get(selected);
-        double limit = FakeData.fuelRangeKm * 0.8;
+        double limit = Prefs.fuelRangeKm(this) * 0.8;
         if (r.distanceKm > limit) {
             fuelWarning.setVisibility(View.VISIBLE);
-            fuelWarning.setText(getString(R.string.routes_fuel_warning, Fmt.km(r.distanceKm), FakeData.fuelRangeKm));
+            fuelWarning.setText(getString(R.string.routes_fuel_warning, Fmt.km(r.distanceKm), Prefs.fuelRangeKm(this)));
             com.ridecrew.app.util.Ui.iconText(fuelWarning, R.drawable.ic_rc_warning, 22);
         } else {
             fuelWarning.setVisibility(View.GONE);

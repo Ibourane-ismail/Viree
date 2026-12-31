@@ -17,7 +17,6 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 
 import com.ridecrew.app.R;
-import com.ridecrew.app.data.FakeData;
 import com.ridecrew.app.util.BottomNav;
 import com.ridecrew.app.util.Extras;
 import com.ridecrew.app.util.Prefs;
@@ -65,7 +64,7 @@ public class ProfileActivity extends BaseActivity {
         name.setText(saved);
         city.setText(Prefs.getString(this, "profile_city", "Marrakech"));
         bike.setText(Prefs.getString(this, "profile_bike", ""));
-        fuel.setText(String.valueOf(FakeData.fuelRangeKm));
+        fuel.setText(String.valueOf(Prefs.fuelRangeKm(this)));
         avatar.setText(saved.isEmpty() ? "?" : saved.substring(0, 1).toUpperCase());
 
         findViewById(R.id.accountSection).setVisibility(onboarding ? View.GONE : View.VISIBLE);
@@ -95,7 +94,7 @@ public class ProfileActivity extends BaseActivity {
             Prefs.setString(this, "profile_city", city.getText().toString().trim());
             Prefs.setString(this, "profile_bike", bike.getText().toString().trim());
             String f = fuel.getText().toString().trim();
-            if (!f.isEmpty()) FakeData.fuelRangeKm = Integer.parseInt(f);
+            if (!f.isEmpty()) Prefs.setFuelRangeKm(this, Integer.parseInt(f));
             avatar.setText(n.substring(0, 1).toUpperCase());
             Ui.toast(this, R.string.profile_saved);
             if (onboarding) {

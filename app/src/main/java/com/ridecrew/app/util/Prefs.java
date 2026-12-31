@@ -1,7 +1,7 @@
 /*
  * Projet       : Viree
  * Fichier      : Prefs.java
- * Description  : Reglages locaux (SharedPreferences) : confidentialite, securite, duree du compte a rebours.
+ * Description  : Reglages locaux (SharedPreferences) : confidentialite, securite, duree du compte a rebours, nom et autonomie de la moto.
  * Responsable(s) :
  *   - Nom Prénom
  */
@@ -21,10 +21,15 @@ public final class Prefs {
     public static final String SMS_FALLBACK = "sms_fallback";
     public static final String COUNTDOWN = "countdown_seconds";
     public static final String USER_NAME = "user_name";
+    public static final String FUEL_RANGE = "fuel_range_km";
+    /** Vrai quand les donnees d'exemple ont deja ete inserees dans la base. */
+    public static final String DB_SEEDED = "db_seeded";
 
     public static final int DEFAULT_COUNTDOWN = 30;
     public static final int MIN_COUNTDOWN = 10;
     public static final int MAX_COUNTDOWN = 60;
+
+    public static final int DEFAULT_FUEL_RANGE_KM = 100;
 
     private Prefs() { }
 
@@ -55,6 +60,15 @@ public final class Prefs {
 
     public static void setString(Context c, String key, String value) {
         sp(c).edit().putString(key, value).apply();
+    }
+
+    /** Autonomie de la moto, en km. */
+    public static int fuelRangeKm(Context c) {
+        return sp(c).getInt(FUEL_RANGE, DEFAULT_FUEL_RANGE_KM);
+    }
+
+    public static void setFuelRangeKm(Context c, int km) {
+        sp(c).edit().putInt(FUEL_RANGE, Math.max(1, km)).apply();
     }
 
     public static String userName(Context c) {

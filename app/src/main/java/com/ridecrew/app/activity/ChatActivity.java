@@ -20,27 +20,29 @@ import androidx.annotation.Nullable;
 
 import com.ridecrew.app.R;
 import com.ridecrew.app.adapter.MessageAdapter;
-import com.ridecrew.app.data.FakeData;
+import com.ridecrew.app.data.Repository;
 import com.ridecrew.app.model.ChatMessage;
 import com.ridecrew.app.model.Ride;
 import com.ridecrew.app.util.BottomNav;
 import com.ridecrew.app.util.Extras;
 import com.ridecrew.app.util.Ui;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Activite choisie pour la manipulation du cycle de vie (TP1, partie 6). Les cinq methodes principales sont
  * redefinies et tracees dans Logcat (filtre : RideCrewLifecycle). Test de rotation : le brouillon du message est
- * sauvegarde dans onSaveInstanceState puis restaure dans onCreate, et la liste des messages (donnees statiques)
+ * sauvegarde dans onSaveInstanceState puis restaure dans onCreate, et la liste des messages (base de donnees)
  * est affichee de nouveau apres la recreation de l'activite.
  */
 public class ChatActivity extends BaseActivity {
     private static final String TAG = "RideCrewLifecycle";
     private static final String STATE_DRAFT = "draft";
 
+    private int rideId;
     private Ride ride;
-    private List<ChatMessage> messages;
+    private final List<ChatMessage> messages = new ArrayList<>();
     private MessageAdapter adapter;
     private ListView list;
     private EditText input;
@@ -58,11 +60,8 @@ public class ChatActivity extends BaseActivity {
     @Override
     protected void onReady(@Nullable Bundle savedInstanceState) {
         Log.d(TAG, "ChatActivity.onCreate (recreation=" + (savedInstanceState != null) + ")");
-        FakeData.init();
-        ride = FakeData.rideById(getIntent().getIntExtra(Extras.RIDE_ID, 1));
-        messages = FakeData.messagesFor(ride.id);
-        setTitle(ride.title);
-        if (getSupportActionBar() != null) getSupportActionBar().setSubtitle(ride.memberNames());
+        rideId = getIntent().getIntExtra(Extras.RIDE_ID, -1);
+        setTitle("");
 
         list = findViewById(R.id.messagesList);
         input = findViewById(R.id.inputMessage);
@@ -85,6 +84,24 @@ public class ChatActivity extends BaseActivity {
         if (savedInstanceState != null) input.setText(savedInstanceState.getString(STATE_DRAFT, ""));
     }
 
+    /** Relit la conversation a chaque retour sur l'ecran : d'autres ecrans y ajoutent des messages systeme. */
+    private void refresh() {
+        load(() -> repo().ride(rideId), loaded -> {
+            if (loaded == null) {
+                closeMissingRide();
+                return;
+            }
+            ride = loaded;
+            setTitle(ride.title);
+            if (getSupportActionBar() != null) getSupportActionBar().setSubtitle(ride.memberNames());
+        });
+        load(() -> repo().messages(rideId), loaded -> {
+            messages.clear();
+            messages.addAll(loaded);
+            adapter.notifyDataSetChanged();
+        });
+    }
+
     private void sendTyped() {
         String text = input.getText().toString().trim();
         if (text.isEmpty()) return;
@@ -98,6 +115,8 @@ public class ChatActivity extends BaseActivity {
 
     private void add(ChatMessage m) {
         messages.add(m);
+        final Repository repo = repo();
+        repo.run(() -> repo.addMessage(rideId, m));
         adapter.notifyDataSetChanged();   // actualise l'affichage apres la modification des donnees
         list.setSelection(messages.size() - 1);
         list.post(() -> { int n = list.getChildCount(); if (n > 0) com.ridecrew.app.util.Motion.popIn(list.getChildAt(n - 1)); });
@@ -114,6 +133,7 @@ public class ChatActivity extends BaseActivity {
     protected void onResume() {
         super.onResume();
         Log.d(TAG, "ChatActivity.onResume: l'activite est au premier plan et interactive");
+        refresh();
     }
 
     @Override
@@ -153,10 +173,11 @@ public class ChatActivity extends BaseActivity {
         int id = item.getItemId();
         if (id == R.id.action_ride_details) {
             Intent intent = new Intent(this, RideDetailsActivity.class);
-            intent.putExtra(Extras.RIDE_ID, ride.id);
+            intent.putExtra(Extras.RIDE_ID, rideId);
             startActivity(intent);
             return true;
         } else if (id == R.id.action_share_meeting) {
+            if (ride == null) return true;   // lecture de la base en cours
             Intent send = new Intent(Intent.ACTION_SEND);
             send.setType("text/plain");
             send.putExtra(Intent.EXTRA_TEXT, getString(R.string.chat_share_text, ride.title, ride.meetingPoint));

@@ -16,7 +16,6 @@ import androidx.annotation.Nullable;
 
 import com.ridecrew.app.R;
 import com.ridecrew.app.adapter.RideAdapter;
-import com.ridecrew.app.data.FakeData;
 import com.ridecrew.app.model.Ride;
 import com.ridecrew.app.util.BottomNav;
 import com.ridecrew.app.util.Extras;
@@ -46,7 +45,6 @@ public class ChatsActivity extends BaseActivity {
 
     @Override
     protected void onReady(@Nullable Bundle savedInstanceState) {
-        FakeData.init();
         setTitle(R.string.chats_title);
         if (getSupportActionBar() != null) getSupportActionBar().setDisplayShowTitleEnabled(false);   // grand titre dans la page
         adapter = new RideAdapter(this, chats, RideAdapter.CHAT, null);
@@ -63,9 +61,11 @@ public class ChatsActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        chats.clear();
-        for (Ride r : FakeData.rides) if (!r.invitation) chats.add(r);
-        adapter.notifyDataSetChanged();
-        findViewById(R.id.chatsEmpty).setVisibility(chats.isEmpty() ? View.VISIBLE : View.GONE);
+        load(() -> repo().rides(), rides -> {
+            chats.clear();
+            for (Ride r : rides) if (!r.invitation) chats.add(r);
+            adapter.notifyDataSetChanged();
+            findViewById(R.id.chatsEmpty).setVisibility(chats.isEmpty() ? View.VISIBLE : View.GONE);
+        });
     }
 }

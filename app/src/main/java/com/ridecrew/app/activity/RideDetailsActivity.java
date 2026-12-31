@@ -25,9 +25,11 @@ import androidx.appcompat.app.AlertDialog;
 import com.ridecrew.app.R;
 import com.ridecrew.app.adapter.MemberAdapter;
 import com.ridecrew.app.data.FakeData;
+import com.ridecrew.app.data.Repository;
 import com.ridecrew.app.model.ChatMessage;
 import com.ridecrew.app.model.Member;
 import com.ridecrew.app.model.Ride;
+import com.ridecrew.app.util.AlarmScheduler;
 import com.ridecrew.app.util.BottomNav;
 import com.ridecrew.app.util.Extras;
 import com.ridecrew.app.util.Fmt;
@@ -45,6 +47,7 @@ import java.util.Collections;
 public class RideDetailsActivity extends BaseActivity {
     private static final long START_WINDOW_MS = 15 * 60 * 1000L;
 
+    private int rideId;
     private Ride ride;
     private MemberAdapter adapter;
     private boolean leader;
@@ -61,10 +64,34 @@ public class RideDetailsActivity extends BaseActivity {
 
     @Override
     protected void onReady(@Nullable Bundle savedInstanceState) {
-        FakeData.init();
-        ride = FakeData.rideById(getIntent().getIntExtra(Extras.RIDE_ID, 1));
+        rideId = getIntent().getIntExtra(Extras.RIDE_ID, -1);
+        setTitle("");
+        Ui.iconText((TextView) findViewById(R.id.btnDetailsChat), R.drawable.ic_rc_chat, 20);
+        Ui.iconText((TextView) findViewById(R.id.btnReschedule), R.drawable.ic_rc_alarm, 20);
+        Ui.iconText((TextView) findViewById(R.id.btnPreCheck), R.drawable.ic_rc_shield, 20);
+        Ui.iconText((TextView) findViewById(R.id.btnStart), R.drawable.ic_rc_speed, 24);
+    }
+
+    /** Relit la sortie a chaque retour : son etat change aussi depuis l'alarme et la verification avant depart. */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        refresh();
+    }
+
+    private void refresh() {
+        load(() -> repo().ride(rideId), this::show);
+    }
+
+    private void show(@Nullable Ride loaded) {
+        if (loaded == null) {
+            closeMissingRide();
+            return;
+        }
+        ride = loaded;
         leader = ride.iAmLeader();
         setTitle(ride.title);
+        invalidateOptionsMenu();             // les actions du menu dependent du role
 
         adapter = new MemberAdapter(this, ride.members, leader, this::showMemberMenu);
         NonScrollListView members = findViewById(R.id.membersList);
@@ -78,17 +105,21 @@ public class RideDetailsActivity extends BaseActivity {
                     );
         });
 
+        final Repository repo = repo();
         ToggleButton late = findViewById(R.id.toggleLate);
+        late.setOnCheckedChangeListener(null);
         late.setChecked(ride.lateJoinAllowed);
-        late.setEnabled(leader);
-        late.setOnCheckedChangeListener((b, checked) -> { ride.lateJoinAllowed = checked; com.ridecrew.app.util.Motion.pop(b); });
+        late.setEnabled(leader && !ride.finished);
+        late.setOnCheckedChangeListener((b, checked) -> { repo.run(() -> repo.setLateJoin(rideId, checked)); com.ridecrew.app.util.Motion.pop(b); });
         findViewById(R.id.lateHint).setVisibility(leader ? View.VISIBLE : View.GONE);
 
         findViewById(R.id.btnDetailsChat).setOnClickListener(v -> openChat());
         Button reschedule = findViewById(R.id.btnReschedule);
-        reschedule.setVisibility(leader ? View.VISIBLE : View.GONE);
+        reschedule.setVisibility(leader && !ride.finished ? View.VISIBLE : View.GONE);
         reschedule.setOnClickListener(v -> pickNewDate());
         Button leave = findViewById(R.id.btnLeave);
+        leave.setVisibility(ride.finished ? View.GONE : View.VISIBLE);
+        findViewById(R.id.btnPreCheck).setVisibility(ride.finished ? View.GONE : View.VISIBLE);
         leave.setText(leader ? R.string.details_cancel_ride : R.string.details_leave);
         leave.setOnClickListener(v -> confirmLeave());
         findViewById(R.id.btnPreCheck).setOnClickListener(v -> {
@@ -97,10 +128,6 @@ public class RideDetailsActivity extends BaseActivity {
             startActivity(intent);
         });
         findViewById(R.id.btnStart).setOnClickListener(v -> startRide());
-        Ui.iconText((TextView) findViewById(R.id.btnDetailsChat), R.drawable.ic_rc_chat, 20);
-        Ui.iconText((TextView) findViewById(R.id.btnReschedule), R.drawable.ic_rc_alarm, 20);
-        Ui.iconText((TextView) findViewById(R.id.btnPreCheck), R.drawable.ic_rc_shield, 20);
-        Ui.iconText((TextView) findViewById(R.id.btnStart), R.drawable.ic_rc_speed, 24);
         bind();
     }
 
@@ -117,10 +144,10 @@ public class RideDetailsActivity extends BaseActivity {
 
         boolean open = System.currentTimeMillis() >= ride.startMillis - START_WINDOW_MS;
         Button start = findViewById(R.id.btnStart);
-        start.setVisibility(leader ? View.VISIBLE : View.GONE);
+        start.setVisibility(leader && !ride.finished ? View.VISIBLE : View.GONE);
         start.setEnabled(leader && open);
         TextView hint = findViewById(R.id.startHint);
-        hint.setVisibility(leader && !open ? View.VISIBLE : View.GONE);
+        hint.setVisibility(leader && !ride.finished && !open ? View.VISIBLE : View.GONE);
         hint.setText(getString(R.string.details_start_hint, Fmt.time(meet)));
     }
 
@@ -131,13 +158,20 @@ public class RideDetailsActivity extends BaseActivity {
     }
 
     private void startRide() {
-        FakeData.messagesFor(ride.id).add(new ChatMessage(ChatMessage.SYSTEM, "", getString(R.string.details_started), System.currentTimeMillis(), false));
+        addToChat(getString(R.string.details_started));
         Intent intent = new Intent(this, LiveRideActivity.class);
         intent.putExtra(Extras.RIDE_ID, ride.id);
         startActivity(intent);
     }
 
+    private void addToChat(String text) {
+        final Repository repo = repo();
+        final ChatMessage message = ChatMessage.system(text);
+        repo.run(() -> repo.addMessage(rideId, message));
+    }
+
     private void showMemberMenu(View anchor, final Member member) {
+        final Repository repo = repo();
         PopupMenu menu = new PopupMenu(this, anchor);
         menu.getMenuInflater().inflate(R.menu.popup_member, menu.getMenu());
         boolean isSweeper = Member.ROLE_SWEEPER.equals(member.role);
@@ -145,14 +179,12 @@ public class RideDetailsActivity extends BaseActivity {
         menu.getMenu().findItem(R.id.action_remove_sweeper).setVisible(isSweeper);
         menu.setOnMenuItemClickListener(item -> {
             if (item.getItemId() == R.id.action_make_sweeper) {
-                // Un seul serre-file a la fois.
-                for (Member m : ride.members) if (Member.ROLE_SWEEPER.equals(m.role)) m.role = Member.ROLE_MEMBER;
-                member.role = Member.ROLE_SWEEPER;
-                FakeData.messagesFor(ride.id).add(new ChatMessage(ChatMessage.SYSTEM, "", getString(R.string.details_now_sweeper, member.name), System.currentTimeMillis(), false));
+                repo.run(() -> repo.makeSweeper(rideId, member.id));
+                addToChat(getString(R.string.details_now_sweeper, member.name));
             } else {
-                member.role = Member.ROLE_MEMBER;
+                repo.run(() -> repo.removeSweeper(rideId));
             }
-            adapter.notifyDataSetChanged();
+            refresh();
             return true;
         });
         menu.show();
@@ -178,13 +210,12 @@ public class RideDetailsActivity extends BaseActivity {
             return;
         }
         ride.startMillis = newStart;
-        // Tout le monde doit confirmer de nouveau.
-        for (Member m : ride.members) {
-            if (Member.CONFIRMED.equals(m.status) || Member.MISSED.equals(m.status)) m.status = Member.ACCEPTED;
-        }
-        FakeData.messagesFor(ride.id).add(new ChatMessage(ChatMessage.SYSTEM, "", getString(R.string.details_rescheduled, Fmt.dayTime(newStart)), System.currentTimeMillis(), false));
+        final Repository repo = repo();
+        final ChatMessage message = ChatMessage.system(getString(R.string.details_rescheduled, Fmt.dayTime(newStart)));
+        repo.run(() -> repo.reschedule(rideId, newStart, message));
+        AlarmScheduler.schedule(this, ride);
         Ui.toast(this, R.string.details_rescheduled_toast);
-        bind();
+        refresh();
     }
 
     private void confirmLeave() {
@@ -192,7 +223,9 @@ public class RideDetailsActivity extends BaseActivity {
                 .setTitle(leader ? R.string.details_cancel_title : R.string.details_leave_title)
                 .setMessage(leader ? R.string.details_cancel_message : R.string.details_leave_message)
                 .setPositiveButton(leader ? R.string.details_cancel_ride : R.string.details_leave, (d, w) -> {
-                    FakeData.rides.remove(ride);
+                    final Repository repo = repo();
+                    repo.run(() -> repo.deleteRide(rideId));
+                    AlarmScheduler.cancel(this, rideId);
                     Ui.toast(this, leader ? R.string.details_cancelled : R.string.details_left);
                     finish();
                 })
@@ -202,9 +235,10 @@ public class RideDetailsActivity extends BaseActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
+        if (ride == null) return true;       // menu cree apres la lecture de la base (invalidateOptionsMenu)
         getMenuInflater().inflate(R.menu.menu_details, menu);
-        menu.findItem(R.id.action_reschedule).setVisible(leader);
-        menu.findItem(R.id.action_demo_soon).setVisible(leader);
+        menu.findItem(R.id.action_reschedule).setVisible(leader && !ride.finished);
+        menu.findItem(R.id.action_demo_soon).setVisible(leader && !ride.finished);
         return true;
     }
 
@@ -220,6 +254,10 @@ public class RideDetailsActivity extends BaseActivity {
         } else if (id == R.id.action_demo_soon) {
             // Pour la demonstration : ramene le depart a dans 10 minutes pour activer « Démarrer la sortie ».
             ride.startMillis = System.currentTimeMillis() + 10 * 60 * 1000L;
+            final Repository repo = repo();
+            final long start = ride.startMillis;
+            repo.run(() -> repo.setStart(rideId, start));
+            AlarmScheduler.schedule(this, ride);
             bind();
             return true;
         }

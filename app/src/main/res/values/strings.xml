@@ -30,6 +30,7 @@
     <string name="action_decline">Refuser</string>
     <string name="action_send">Envoyer</string>
     <string name="action_yes">Oui</string>
+    <string name="ride_gone">Cette sortie n’existe plus.</string>
     <string name="action_no">Non</string>
     <string name="on">Oui</string>
     <string name="off">Non</string>
@@ -199,7 +200,7 @@
     <string name="friends_search_hint">Nom d’utilisateur ou numéro exact</string>
     <string name="friends_search">Chercher</string>
     <string name="friends_search_note">On ne peut trouver un motard que par son nom d’utilisateur ou son numéro exact. Essayez karim_t.</string>
-    <string name="friends_search_empty">Saisissez d’abord un nom d’utilisateur.</string>
+    <string name="friends_search_empty">Saisissez d’abord un nom d’utilisateur ou un numéro.</string>
     <string name="friends_results">Résultats de la recherche</string>
     <string name="friends_no_result">Aucun motard trouvé. Vérifiez l’orthographe ou demandez-lui son nom d’utilisateur exact.</string>
     <string name="friends_requests">Demandes d’amis</string>
@@ -219,6 +220,7 @@
     <string name="friends_clear_search">Effacer la recherche</string>
     <string name="friends_info">Nom d’utilisateur : @%1$s\nVille : %2$s</string>
     <string name="friends_now_friends">%1$s et vous êtes maintenant amis.</string>
+    <string name="friends_declined">Demande de %1$s refusée.</string>
     <string name="friends_unblocked">%1$s est débloqué.</string>
     <string name="friends_request_sent">Demande envoyée à %1$s.</string>
     <string name="friends_block_title">Bloquer %1$s ?</string>
@@ -358,11 +360,11 @@
     <string name="live_speed_unit">km/h</string>
     <string name="live_km_left">km restants</string>
     <string name="live_arrival">arrivée</string>
-    <string name="live_alert_behind">Omar prend du retard · à l’arrêt</string>
-    <string name="live_alert_silent">Le téléphone de Yassine ne répond plus. Prenez de ses nouvelles.</string>
-    <string name="live_alert_crash">ALERTE CHUTE : Sara a peut-être chuté. Sa dernière position est sur la carte.</string>
+    <string name="live_alert_behind">%1$s prend du retard · à l’arrêt</string>
+    <string name="live_alert_silent">Téléphone injoignable : %1$s. Prenez de ses nouvelles.</string>
+    <string name="live_alert_crash">ALERTE CHUTE : %1$s a peut-être chuté. Sa dernière position est sur la carte.</string>
     <string name="live_show_on_map">Voir sur la carte</string>
-    <string name="live_showing_sara">Dernière position de Sara affichée.</string>
+    <string name="live_showing_rider">Dernière position affichée : %1$s.</string>
     <string name="live_signals">Signaux</string>
     <string name="live_signal_sent">Envoyé : %1$s</string>
     <string name="live_end">Terminer la sortie</string>
@@ -449,6 +451,8 @@
     <string name="settings_test_alarm">Programmer une alarme de test dans 1 minute</string>
     <string name="settings_fake_ride">Sortie simulée : avancer le long de la route</string>
     <string name="settings_alarm_scheduled">Alarme de test programmée dans 1 minute. Verrouillez le téléphone pour la voir.</string>
+    <string name="settings_alarm_inexact">Alarme programmée, mais elle peut sonner en retard : autorisez les alarmes exactes dans Permissions.</string>
+    <string name="settings_no_ride">Planifiez d’abord une sortie.</string>
     <string name="channel_alarms">Alarmes</string>
     <string name="channel_alarms_description">L’alarme qui sonne quand une sortie va démarrer</string>
     <string name="alarm_notification_text">Votre sortie va démarrer. Glissez pour confirmer votre présence.</string>

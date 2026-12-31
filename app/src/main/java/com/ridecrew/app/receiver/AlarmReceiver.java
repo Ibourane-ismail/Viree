@@ -23,9 +23,18 @@ import com.ridecrew.app.util.Extras;
 
 /** Declenche par AlarmManager. Sur l'ecran verrouille, la full-screen intent ouvre AlarmActivity. */
 public class AlarmReceiver extends BroadcastReceiver {
+    private static int notificationId(int rideId) {
+        return 2000 + rideId;
+    }
+
+    /** Retire la notification une fois que l'utilisateur a repondu (elle est permanente tant que l'alarme sonne). */
+    public static void clearNotification(Context context, int rideId) {
+        context.getSystemService(NotificationManager.class).cancel(notificationId(rideId));
+    }
+
     @Override
     public void onReceive(Context context, Intent intent) {
-        int rideId = intent.getIntExtra(Extras.RIDE_ID, 1);
+        int rideId = intent.getIntExtra(Extras.RIDE_ID, -1);
         Intent open = new Intent(context, AlarmActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 .putExtra(Extras.RIDE_ID, rideId);
@@ -45,7 +54,7 @@ public class AlarmReceiver extends BroadcastReceiver {
                 .build();
         NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         try {
-            nm.notify(2000 + rideId, n);
+            nm.notify(notificationId(rideId), n);
         } catch (SecurityException ignored) {
             // Notifications refusees : l'alarme reste disponible depuis l'application.
         }

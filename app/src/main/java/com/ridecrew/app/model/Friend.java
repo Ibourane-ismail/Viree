@@ -1,13 +1,18 @@
 /*
  * Projet       : Viree
  * Fichier      : Friend.java
- * Description  : Modele : un ami (nom, nom d'utilisateur, ville) avec son etat de relation.
+ * Description  : Modele et table « friends » : un motard (nom, nom d'utilisateur, ville, telephone) avec son etat de relation.
  * Responsable(s) :
  *   - Nom Prénom
  */
 package com.ridecrew.app.model;
 
-/** Un motard de la liste d'amis ou des resultats de recherche. */
+import androidx.room.Entity;
+import androidx.room.Index;
+import androidx.room.PrimaryKey;
+
+/** Un motard de la liste d'amis ou des resultats de recherche. L'annuaire fictif est dans la meme table, avec la relation NONE. */
+@Entity(tableName = "friends", indices = @Index(value = "username", unique = true))
 public class Friend {
     public static final int FRIEND = 0;
     public static final int REQUEST_SENT = 1;
@@ -16,15 +21,20 @@ public class Friend {
     /** Resultat de recherche : pas encore ami. */
     public static final int NONE = 4;
 
+    @PrimaryKey(autoGenerate = true)
+    public int id;
     public final String name;
     public final String username;
     public final String city;
+    /** Numero normalise (voir PhoneNumbers), chaine vide si inconnu. */
+    public final String phone;
     public int relation;
 
-    public Friend(String name, String username, String city, int relation) {
+    public Friend(String name, String username, String city, String phone, int relation) {
         this.name = name;
         this.username = username;
         this.city = city;
+        this.phone = phone;
         this.relation = relation;
     }
 

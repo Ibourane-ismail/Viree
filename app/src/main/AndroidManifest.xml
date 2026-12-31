@@ -2,7 +2,7 @@
 <!--
   Projet       : Viree
   Fichier      : AndroidManifest.xml
-  Description  : Manifeste Android : permissions, application RideCrew et declaration des 18 activites et du recepteur d'alarme.
+  Description  : Manifeste Android : permissions, application RideCrew et declaration des 18 activites et des recepteurs (alarme, redemarrage).
   Responsable(s) :
     - Nom Prénom
 -->
@@ -18,6 +18,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SEND_SMS" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -85,5 +86,11 @@
             android:turnScreenOn="true" />
 
         <receiver android:name=".receiver.AlarmReceiver" android:exported="false" />
+        <receiver android:name=".receiver.BootReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

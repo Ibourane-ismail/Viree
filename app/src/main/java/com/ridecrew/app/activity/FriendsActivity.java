@@ -21,7 +21,7 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.ridecrew.app.R;
 import com.ridecrew.app.adapter.FriendAdapter;
-import com.ridecrew.app.data.FakeData;
+import com.ridecrew.app.data.Repository;
 import com.ridecrew.app.model.Friend;
 import com.ridecrew.app.util.BottomNav;
 import com.ridecrew.app.util.Ui;
@@ -29,15 +29,12 @@ import com.ridecrew.app.view.NonScrollListView;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 /**
- * Gestion des amis. Quatre listes (resultats, demandes, amis, bloques) alimentees par {@link FakeData#friends}.
+ * Gestion des amis. Quatre listes (resultats, demandes, amis, bloques) lues dans la base de donnees.
  * Un rider bloque ne peut ni inviter ni apparaitre dans la recherche. Un signalement est confirme par un dialogue.
  */
 public class FriendsActivity extends BaseActivity {
-    /** Annuaire fictif des riders que l'on peut trouver par pseudo exact. */
-    private final List<Friend> directory = new ArrayList<>();
     private final List<Friend> results = new ArrayList<>();
     private final List<Friend> requests = new ArrayList<>();
     private final List<Friend> friends = new ArrayList<>();
@@ -47,6 +44,8 @@ public class FriendsActivity extends BaseActivity {
     private FriendAdapter friendsAdapter;
     private FriendAdapter blockedAdapter;
     private EditText inputSearch;
+    /** Derniere recherche lancee, vide si aucune : relancee apres chaque action pour garder les resultats a jour. */
+    private String lastQuery = "";
 
     @Override
     protected int layoutRes() {
@@ -60,12 +59,7 @@ public class FriendsActivity extends BaseActivity {
 
     @Override
     protected void onReady(@Nullable Bundle savedInstanceState) {
-        FakeData.init();
         setTitle(R.string.friends_title);
-        directory.add(new Friend("Karim", "karim_t", "Fès", Friend.NONE));
-        directory.add(new Friend("Meriem", "meriem_a", "Tanger", Friend.NONE));
-        directory.add(new Friend("Hamza", "hamza_s", "Ouarzazate", Friend.NONE));
-
         FriendAdapter.Listener listener = new FriendAdapter.Listener() {
             @Override
             public void onMore(View anchor, Friend friend) {
@@ -75,6 +69,12 @@ public class FriendsActivity extends BaseActivity {
             @Override
             public void onPrimary(Friend friend) {
                 handlePrimary(friend);
+            }
+
+            @Override
+            public void onDecline(Friend friend) {
+                setRelation(friend, Friend.NONE);
+                Ui.toast(FriendsActivity.this, getString(R.string.friends_declined, friend.name));
             }
         };
         resultsAdapter = new FriendAdapter(this, results, listener);
@@ -112,61 +112,74 @@ public class FriendsActivity extends BaseActivity {
     }
 
     private void refresh() {
-        requests.clear();
-        friends.clear();
-        blocked.clear();
-        for (Friend f : FakeData.friends) {
-            switch (f.relation) {
-                case Friend.REQUEST_RECEIVED: requests.add(f); break;
-                case Friend.BLOCKED: blocked.add(f); break;
-                default: friends.add(f); break;
+        load(() -> repo().friends(), all -> {
+            requests.clear();
+            friends.clear();
+            blocked.clear();
+            for (Friend f : all) {
+                switch (f.relation) {
+                    case Friend.REQUEST_RECEIVED: requests.add(f); break;
+                    case Friend.BLOCKED: blocked.add(f); break;
+                    case Friend.NONE: break;             // annuaire : visible seulement par la recherche
+                    default: friends.add(f); break;
+                }
             }
-        }
-        resultsAdapter.notifyDataSetChanged();
-        requestsAdapter.notifyDataSetChanged();
-        friendsAdapter.notifyDataSetChanged();
-        blockedAdapter.notifyDataSetChanged();
-        findViewById(R.id.requestsEmpty).setVisibility(requests.isEmpty() ? View.VISIBLE : View.GONE);
-        findViewById(R.id.friendsEmpty).setVisibility(friends.isEmpty() ? View.VISIBLE : View.GONE);
-        findViewById(R.id.blockedTitle).setVisibility(blocked.isEmpty() ? View.GONE : View.VISIBLE);
+            requestsAdapter.notifyDataSetChanged();
+            friendsAdapter.notifyDataSetChanged();
+            blockedAdapter.notifyDataSetChanged();
+            findViewById(R.id.requestsEmpty).setVisibility(requests.isEmpty() ? View.VISIBLE : View.GONE);
+            findViewById(R.id.friendsEmpty).setVisibility(friends.isEmpty() ? View.VISIBLE : View.GONE);
+            findViewById(R.id.blockedTitle).setVisibility(blocked.isEmpty() ? View.GONE : View.VISIBLE);
+        });
+        if (!lastQuery.isEmpty()) showResults();
     }
 
     private void search() {
-        String q = inputSearch.getText().toString().trim().toLowerCase(Locale.ROOT).replace("@", "");
-        results.clear();
-        if (q.isEmpty()) {
+        lastQuery = inputSearch.getText().toString().trim();
+        if (lastQuery.isEmpty()) {
             inputSearch.setError(getString(R.string.friends_search_empty));
+            results.clear();
             resultsAdapter.notifyDataSetChanged();
             return;
         }
-        // Recherche exacte par pseudo parmi l'annuaire et les amis existants. Les bloques n'apparaissent jamais.
-        for (Friend f : directory) if (f.username.equals(q)) results.add(f);
-        for (Friend f : FakeData.friends) if (f.username.equals(q) && f.relation != Friend.BLOCKED && !results.contains(f)) results.add(f);
-        findViewById(R.id.resultsTitle).setVisibility(View.VISIBLE);
-        findViewById(R.id.resultsEmpty).setVisibility(results.isEmpty() ? View.VISIBLE : View.GONE);
-        resultsAdapter.notifyDataSetChanged();
+        showResults();
+    }
+
+    private void showResults() {
+        final String query = lastQuery;
+        load(() -> repo().searchFriends(query), found -> {
+            if (!query.equals(lastQuery)) return;        // recherche effacee ou changee entre-temps
+            results.clear();
+            results.addAll(found);
+            resultsAdapter.notifyDataSetChanged();
+            findViewById(R.id.resultsTitle).setVisibility(View.VISIBLE);
+            findViewById(R.id.resultsEmpty).setVisibility(results.isEmpty() ? View.VISIBLE : View.GONE);
+        });
+    }
+
+    private void setRelation(Friend f, int relation) {
+        final Repository repo = repo();
+        repo.run(() -> repo.setRelation(f.id, relation));
+        refresh();
     }
 
     private void handlePrimary(Friend f) {
         switch (f.relation) {
             case Friend.REQUEST_RECEIVED:
-                f.relation = Friend.FRIEND;
+                setRelation(f, Friend.FRIEND);
                 Ui.toast(this, getString(R.string.friends_now_friends, f.name));
                 break;
             case Friend.BLOCKED:
-                FakeData.friends.remove(f);
+                setRelation(f, Friend.NONE);
                 Ui.toast(this, getString(R.string.friends_unblocked, f.name));
                 break;
             case Friend.NONE:
-                directory.remove(f);
-                results.remove(f);
-                FakeData.friends.add(new Friend(f.name, f.username, f.city, Friend.REQUEST_SENT));
+                setRelation(f, Friend.REQUEST_SENT);
                 Ui.toast(this, getString(R.string.friends_request_sent, f.name));
                 break;
             default:
                 break;
         }
-        refresh();
     }
 
     private void showFriendMenu(View anchor, final Friend friend) {
@@ -194,9 +207,8 @@ public class FriendsActivity extends BaseActivity {
                 .setTitle(getString(R.string.friends_block_title, friend.name))
                 .setMessage(R.string.friends_block_message)
                 .setPositiveButton(R.string.friends_block, (d, w) -> {
-                    friend.relation = Friend.BLOCKED;
+                    setRelation(friend, Friend.BLOCKED);
                     Ui.toast(this, getString(R.string.friends_blocked_toast, friend.name));
-                    refresh();
                 })
                 .setNegativeButton(R.string.action_cancel, null)
                 );
@@ -238,6 +250,7 @@ public class FriendsActivity extends BaseActivity {
             return true;
         } else if (item.getItemId() == R.id.action_clear_search) {
             inputSearch.setText("");
+            lastQuery = "";
             results.clear();
             resultsAdapter.notifyDataSetChanged();
             findViewById(R.id.resultsTitle).setVisibility(View.GONE);

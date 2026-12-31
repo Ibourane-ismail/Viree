@@ -1,19 +1,30 @@
 /*
  * Projet       : Viree
  * Fichier      : HistoryEntry.java
- * Description  : Modele : une sortie terminee de l'historique (distance, duree, vitesse max, trace, note).
+ * Description  : Modele et table « history » : une sortie terminee de l'historique (distance, duree, vitesse max, trace, note).
  * Responsable(s) :
  *   - Nom Prénom
  */
 package com.ridecrew.app.model;
 
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
 /** Ligne de l'historique des sorties. */
+@Entity(tableName = "history")
 public class HistoryEntry {
+    @PrimaryKey(autoGenerate = true)
+    public int id;
     public final String title;
     public final String mode;
+    @ColumnInfo(name = "date_millis")
     public final long dateMillis;
+    @ColumnInfo(name = "distance_km")
     public final double distanceKm;
+    @ColumnInfo(name = "duration_min")
     public final int durationMin;
+    @ColumnInfo(name = "top_speed_kmh")
     public final int topSpeedKmh;
     public final float[] track;
     public int stars;

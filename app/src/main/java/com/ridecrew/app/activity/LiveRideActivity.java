@@ -24,9 +24,11 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.ridecrew.app.R;
 import com.ridecrew.app.data.FakeData;
+import com.ridecrew.app.data.Repository;
 import com.ridecrew.app.model.ChatMessage;
 import com.ridecrew.app.model.HistoryEntry;
 import com.ridecrew.app.model.Ride;
+import com.ridecrew.app.util.AlarmScheduler;
 import com.ridecrew.app.util.Extras;
 import com.ridecrew.app.util.Fmt;
 import com.ridecrew.app.util.Motion;
@@ -48,6 +50,7 @@ public class LiveRideActivity extends BaseActivity {
     private static final float STEP = 0.004f;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private int rideId;
     private Ride ride;
     private RideMapView map;
     private float[] route;
@@ -63,9 +66,11 @@ public class LiveRideActivity extends BaseActivity {
     private final Runnable tick = new Runnable() {
         @Override
         public void run() {
-            progress = Math.min(1f, progress + STEP);
-            ticks++;
-            updateUi();
+            if (ride != null) {              // null tant que la base n'a pas repondu
+                progress = Math.min(1f, progress + STEP);
+                ticks++;
+                updateUi();
+            }
             if (progress < 1f) handler.postDelayed(this, TICK_MS);
         }
     };
@@ -76,7 +81,7 @@ public class LiveRideActivity extends BaseActivity {
             Intent intent = new Intent(LiveRideActivity.this, CrashActivity.class);
             intent.putExtra(Extras.CRASH_REASON, getString(R.string.crash_reason_sos));
             intent.putExtra(Extras.SEND_NOW, true);
-            intent.putExtra(Extras.RIDE_ID, ride.id);
+            intent.putExtra(Extras.RIDE_ID, rideId);
             startActivity(intent);
         }
     };
@@ -94,18 +99,27 @@ public class LiveRideActivity extends BaseActivity {
     @Override
     protected void onReady(@Nullable Bundle savedInstanceState) {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        FakeData.init();
-        ride = FakeData.rideById(getIntent().getIntExtra(Extras.RIDE_ID, 1));
-        FakeData.activeRideId = ride.id;
+        rideId = getIntent().getIntExtra(Extras.RIDE_ID, -1);
         if (savedInstanceState != null) progress = savedInstanceState.getFloat("progress", 0f);
 
+        map = findViewById(R.id.liveMap);
+        setupSos();                          // le SOS est disponible avant meme la fin de la lecture
+        load(() -> repo().ride(rideId), this::show);
+    }
+
+    private void show(@Nullable Ride loaded) {
+        if (loaded == null) {
+            closeMissingRide();
+            return;
+        }
+        ride = loaded;
+        repo().activeRideId = ride.id;
         instructions[0] = getString(R.string.live_turn_1, ride.destination);
         instructions[1] = getString(R.string.live_turn_2);
         instructions[2] = getString(R.string.live_turn_3);
         instructions[3] = getString(R.string.live_turn_4, ride.destination);
 
         route = FakeData.route(0.12f, 0.4f * ride.id, 1.8f);
-        map = findViewById(R.id.liveMap);
         map.setRoutes(Collections.singletonList(new RideMapView.Route(route, true)));
 
         Button end = findViewById(R.id.btnEnd);
@@ -113,13 +127,12 @@ public class LiveRideActivity extends BaseActivity {
         end.setOnClickListener(v -> confirmEnd());
         findViewById(R.id.btnLiveChat).setOnClickListener(v -> {
             Intent chat = new Intent(this, ChatActivity.class);
-            chat.putExtra(Extras.RIDE_ID, ride.id);
+            chat.putExtra(Extras.RIDE_ID, rideId);
             startActivity(chat);
         });
         findViewById(R.id.btnSignals).setOnClickListener(this::showSignals);
         findViewById(R.id.btnRecentre).setOnClickListener(v -> Ui.toast(this, R.string.live_recentred));
-        findViewById(R.id.btnShowOnMap).setOnClickListener(v -> Ui.toast(this, R.string.live_showing_sara));
-        setupSos();
+        bindGroupAlerts();
         Ui.iconText((TextView) findViewById(R.id.btnSos), R.drawable.ic_rc_warning, 28);
         Motion.pulse(findViewById(R.id.btnSos), 1.02f, 1400);
         Ui.iconText((TextView) findViewById(R.id.alertCrash), R.drawable.ic_rc_crash, 30);
@@ -154,6 +167,17 @@ public class LiveRideActivity extends BaseActivity {
         outState.putFloat("progress", progress);
     }
 
+    /** Les alertes simulees nomment de vrais membres du groupe : le dernier motard prend du retard, le premier chute. */
+    private void bindGroupAlerts() {
+        List<String> others = ride.otherRiders();
+        if (others.isEmpty()) return;        // seul : aucune alerte de groupe
+        String first = others.get(0);
+        ((TextView) findViewById(R.id.alertBehind)).setText(getString(R.string.live_alert_behind, others.get(others.size() - 1)));
+        ((TextView) findViewById(R.id.alertSilent)).setText(getString(R.string.live_alert_silent, others.get(others.size() / 2)));
+        ((TextView) findViewById(R.id.alertCrash)).setText(getString(R.string.live_alert_crash, first));
+        findViewById(R.id.btnShowOnMap).setOnClickListener(v -> Ui.toast(this, getString(R.string.live_showing_rider, first)));
+    }
+
     private void updateUi() {
         double speed = 58 + 12 * Math.sin(ticks / 3.0);
         topSpeed = Math.max(topSpeed, speed);
@@ -185,9 +209,10 @@ public class LiveRideActivity extends BaseActivity {
         }
         map.setRiders(riders);
 
-        findViewById(R.id.alertBehind).setVisibility(progress > 0.25f ? View.VISIBLE : View.GONE);
-        findViewById(R.id.alertSilent).setVisibility(progress > 0.5f ? View.VISIBLE : View.GONE);
-        boolean crash = progress > 0.75f;
+        boolean group = !ride.otherRiders().isEmpty();
+        findViewById(R.id.alertBehind).setVisibility(group && progress > 0.25f ? View.VISIBLE : View.GONE);
+        findViewById(R.id.alertSilent).setVisibility(group && progress > 0.5f ? View.VISIBLE : View.GONE);
+        boolean crash = group && progress > 0.75f;
         findViewById(R.id.alertCrash).setVisibility(crash ? View.VISIBLE : View.GONE);
         findViewById(R.id.btnShowOnMap).setVisibility(crash ? View.VISIBLE : View.GONE);
         if (progress >= 1f) Ui.toast(this, R.string.live_arrived);
@@ -198,10 +223,7 @@ public class LiveRideActivity extends BaseActivity {
     private List<RideMapView.Rider> currentRiders() {
         if (riderCache.isEmpty()) {
             riderCache.add(new RideMapView.Rider(getString(R.string.chat_you), 0f, 0f, true));
-            for (com.ridecrew.app.model.Member m : ride.members) {
-                if (!m.me && m.isIn()) riderCache.add(new RideMapView.Rider(m.name, 0f, 0f, false));
-            }
-            if (riderCache.size() == 1) riderCache.add(new RideMapView.Rider("Sara", 0f, 0f, false));
+            for (String name : ride.otherRiders()) riderCache.add(new RideMapView.Rider(name, 0f, 0f, false));
         }
         return riderCache;
     }
@@ -216,7 +238,9 @@ public class LiveRideActivity extends BaseActivity {
             else if (id == R.id.signal_wait) label = R.string.signal_wait;
             else if (id == R.id.signal_late) label = R.string.signal_late;
             else label = R.string.signal_breakdown;
-            FakeData.messagesFor(ride.id).add(new ChatMessage(ChatMessage.SIGNAL, getString(R.string.chat_you), getString(label), System.currentTimeMillis(), true));
+            final Repository repo = repo();
+            final ChatMessage signal = new ChatMessage(ChatMessage.SIGNAL, getString(R.string.chat_you), getString(label), System.currentTimeMillis(), true);
+            repo.run(() -> repo.addMessage(rideId, signal));
             Ui.toast(this, getString(R.string.live_signal_sent, getString(label)));
             return true;
         });
@@ -246,6 +270,7 @@ public class LiveRideActivity extends BaseActivity {
     }
 
     private void confirmEnd() {
+        if (ride == null) return;
         final boolean leader = ride.iAmLeader();
         Ui.show(new AlertDialog.Builder(this)
                 .setTitle(leader ? R.string.live_end_title : R.string.live_leave_title)
@@ -257,13 +282,16 @@ public class LiveRideActivity extends BaseActivity {
 
     private void finishRide() {
         handler.removeCallbacks(tick);
-        FakeData.activeRideId = -1;
+        final Repository repo = repo();
+        repo.activeRideId = -1;
+        AlarmScheduler.cancel(this, rideId);
         double km = ride.distanceKm * Math.max(progress, 0.05f);
         int minutes = Math.max(1, (int) ((System.currentTimeMillis() - startedAt) / 60000L));
         float[] track = FakeData.route(0.12f, 0.4f * ride.id, 1.8f);
-        FakeData.history.add(0, new HistoryEntry(ride.title, ride.mode, System.currentTimeMillis(), km,
-                Math.max(minutes, (int) (km * 1.2)), (int) Math.round(Math.max(topSpeed, 60)), track));
-        FakeData.messagesFor(ride.id).add(new ChatMessage(ChatMessage.SYSTEM, "", getString(R.string.live_ended_message), System.currentTimeMillis(), false));
+        final HistoryEntry entry = new HistoryEntry(ride.title, ride.mode, System.currentTimeMillis(), km,
+                Math.max(minutes, (int) (km * 1.2)), (int) Math.round(Math.max(topSpeed, 60)), track);
+        final ChatMessage ended = ChatMessage.system(getString(R.string.live_ended_message));
+        repo.run(() -> repo.finishRide(rideId, entry, ended));
         Intent intent = new Intent(this, HistoryActivity.class);
         intent.putExtra(Extras.RIDE_ID, ride.id);
         intent.putExtra("rate_last", true);

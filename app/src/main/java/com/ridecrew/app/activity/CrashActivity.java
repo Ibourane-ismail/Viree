@@ -17,7 +17,7 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 
 import com.ridecrew.app.R;
-import com.ridecrew.app.data.FakeData;
+import com.ridecrew.app.data.Repository;
 import com.ridecrew.app.model.ChatMessage;
 import com.ridecrew.app.util.AlertSound;
 import com.ridecrew.app.util.Extras;
@@ -30,7 +30,7 @@ import com.ridecrew.app.view.SlideToConfirmView;
 /**
  * S'affiche sur l'ecran verrouille. Trois etats : WAITING (compte a rebours), SENT (alerte envoyee) et SAFE
  * (l'utilisateur va bien). Le compte a rebours dure le nombre de secondes choisi dans les reglages (10 a 60).
- * L'envoi des SMS et l'alerte au groupe sont simules ici ; ils seront branches plus tard (SmsManager, base de donnees).
+ * L'envoi des SMS et l'alerte au groupe sont simules ici ; ils seront branches plus tard (SmsManager).
  */
 public class CrashActivity extends BaseActivity {
     private static final int WAITING = 0;
@@ -63,7 +63,6 @@ public class CrashActivity extends BaseActivity {
     protected void onReady(@Nullable Bundle savedInstanceState) {
         com.ridecrew.app.util.Ui.showOverLockScreen(this);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        FakeData.init();
 
         rideId = getIntent().getIntExtra(Extras.RIDE_ID, 1);
         String reason = getIntent().getStringExtra(Extras.CRASH_REASON);
@@ -117,7 +116,7 @@ public class CrashActivity extends BaseActivity {
         cancelTimer();
         sound.stop();
         state = SAFE;
-        FakeData.messagesFor(rideId).add(new ChatMessage(ChatMessage.SYSTEM, "", getString(R.string.crash_false_alarm), System.currentTimeMillis(), false));
+        addToChat(R.string.crash_false_alarm);
         showSafe(getString(R.string.crash_glad_okay), false);
     }
 
@@ -127,7 +126,7 @@ public class CrashActivity extends BaseActivity {
         cancelTimer();
         ((CountdownRingView) findViewById(R.id.crashRing)).stop();
         state = SENT;
-        FakeData.messagesFor(rideId).add(new ChatMessage(ChatMessage.SYSTEM, "", getString(R.string.crash_chat_alert), System.currentTimeMillis(), false));
+        addToChat(R.string.crash_chat_alert);
         countdownBox.setVisibility(View.GONE);
         sendNow.setVisibility(View.GONE);
         message.setText(R.string.crash_message_sent);
@@ -139,8 +138,14 @@ public class CrashActivity extends BaseActivity {
     private void markSafe() {
         sound.stop();
         state = SAFE;
-        FakeData.messagesFor(rideId).add(new ChatMessage(ChatMessage.SYSTEM, "", getString(R.string.crash_chat_safe), System.currentTimeMillis(), false));
+        addToChat(R.string.crash_chat_safe);
         showSafe(getString(R.string.crash_everyone_told), true);
+    }
+
+    private void addToChat(int messageRes) {
+        final Repository repo = repo();
+        final ChatMessage message = ChatMessage.system(getString(messageRes));
+        repo.run(() -> repo.addMessage(rideId, message));
     }
 
     private void showSafe(String text, boolean afterSend) {
