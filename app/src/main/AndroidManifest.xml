@@ -4,7 +4,10 @@
   Fichier      : AndroidManifest.xml
   Description  : Manifeste Android : permissions, application RideCrew et declaration des 18 activites et des recepteurs (alarme, redemarrage).
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">

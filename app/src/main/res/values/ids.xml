@@ -4,7 +4,10 @@
   Fichier      : ids.xml
   Description  : Identifiants utilises par code (action d'accessibilite de la vue SlideToConfirmView).
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <resources>
     <item name="slide_confirm_action" type="id" />

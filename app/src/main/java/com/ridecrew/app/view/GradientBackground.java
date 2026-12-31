@@ -3,7 +3,10 @@
  * Fichier      : GradientBackground.java
  * Description  : Fabrique des fonds d'ecran : aplats unis (aucun degrade), couleur normale, alarme ou crash.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.view;
 

@@ -3,7 +3,10 @@
  * Fichier      : Ride.java
  * Description  : Modele et table « rides » : une sortie moto (titre, horaire, mode de route, depart, destination, etapes, membres).
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.model;
 

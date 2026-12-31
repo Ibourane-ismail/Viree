@@ -4,7 +4,10 @@
   Fichier      : layout_list_stagger.xml
   Description  : Animation en cascade d une liste : chaque ligne demarre 10 % de sa duree apres la precedente.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <layoutAnimation xmlns:android="http://schemas.android.com/apk/res/android"
     android:animation="@anim/list_item_enter"

@@ -4,7 +4,10 @@
   Fichier      : activity_ride_details.xml
   Description  : Interface du detail d'une sortie : rendez-vous, route et mini-carte, etapes, membres et roles, actions.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

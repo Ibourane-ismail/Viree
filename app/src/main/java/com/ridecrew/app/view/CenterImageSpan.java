@@ -3,7 +3,10 @@
  * Fichier      : CenterImageSpan.java
  * Description  : ImageSpan dont l'icone est centree sur la hauteur visuelle du texte voisin (et non sur toute la ligne).
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.view;
 

@@ -3,7 +3,10 @@
  * Fichier      : EmergencyContactsActivity.java
  * Description  : Ecran des contacts d'urgence : ListView + ArrayAdapter, PopupMenu, AlertDialog et selecteur de contacts du telephone.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.activity;
 

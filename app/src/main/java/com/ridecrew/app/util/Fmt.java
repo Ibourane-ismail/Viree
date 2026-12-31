@@ -3,7 +3,10 @@
  * Fichier      : Fmt.java
  * Description  : Formatage commun : heures, dates, distances, durees et libelles des modes de route.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.util;
 

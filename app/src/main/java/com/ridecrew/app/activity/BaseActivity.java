@@ -3,7 +3,10 @@
  * Fichier      : BaseActivity.java
  * Description  : Activite de base : barres systeme transparentes (edge to edge), degrade de fond, Toolbar, marges, barre du bas et lecture asynchrone de la base.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.activity;
 

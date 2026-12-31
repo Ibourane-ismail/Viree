@@ -3,7 +3,10 @@
  * Fichier      : Repository.java
  * Description  : Acces aux donnees : operations sur la base Room et execution asynchrone (fil d'arriere-plan puis fil principal).
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.data;
 

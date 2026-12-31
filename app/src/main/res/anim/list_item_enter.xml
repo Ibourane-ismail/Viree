@@ -4,7 +4,10 @@
   Fichier      : list_item_enter.xml
   Description  : Entree d'une ligne de liste : monte de 8 % de sa hauteur en s'affichant, sans rebond.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
     android:interpolator="@interpolator/ios_ease"

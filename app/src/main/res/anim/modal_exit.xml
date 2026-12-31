@@ -4,7 +4,10 @@
   Fichier      : modal_exit.xml
   Description  : Fermeture d'un ecran plein ecran : la feuille redescend vers le bas.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
     android:interpolator="@interpolator/ios_ease">

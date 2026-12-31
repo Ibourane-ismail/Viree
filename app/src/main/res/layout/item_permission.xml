@@ -4,7 +4,10 @@
   Fichier      : item_permission.xml
   Description  : Ligne de permission : icone, explication, statut (autorise ou non) et bouton "Fix" quand elle est refusee.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

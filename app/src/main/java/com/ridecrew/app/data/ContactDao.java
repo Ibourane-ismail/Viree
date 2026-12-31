@@ -3,7 +3,10 @@
  * Fichier      : ContactDao.java
  * Description  : Requetes SQL des contacts d'urgence.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.data;
 

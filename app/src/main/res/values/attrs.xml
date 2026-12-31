@@ -4,7 +4,10 @@
   Fichier      : attrs.xml
   Description  : Attributs personnalises pour la vue SlideToConfirmView.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <resources>
     <declare-styleable name="SlideToConfirmView">

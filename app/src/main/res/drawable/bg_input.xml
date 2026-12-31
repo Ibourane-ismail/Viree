@@ -4,7 +4,10 @@
   Fichier      : bg_input.xml
   Description  : Champ de saisie en verre, coins de 20dp ; le bord devient rose quand le champ a le focus.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_focused="true">

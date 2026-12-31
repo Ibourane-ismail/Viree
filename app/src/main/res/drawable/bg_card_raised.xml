@@ -4,7 +4,10 @@
   Fichier      : bg_card_raised.xml
   Description  : Carte mise en avant : meme verre que les cartes, coins de 28dp.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@drawable/bg_glass" />

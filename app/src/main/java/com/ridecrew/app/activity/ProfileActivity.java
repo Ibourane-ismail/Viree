@@ -3,7 +3,10 @@
  * Fichier      : ProfileActivity.java
  * Description  : Ecran du profil motard (onglet Profile) : saisie, liens vers les autres ecrans et deconnexion confirmee par AlertDialog.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.activity;
 

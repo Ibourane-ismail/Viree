@@ -3,7 +3,10 @@
  * Fichier      : CrashActivity.java
  * Description  : Alerte de crash plein ecran : compte a rebours, alarme au volume maximum, glisser "I'm okay", envoi de l'alerte et "I'm safe".
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.activity;
 

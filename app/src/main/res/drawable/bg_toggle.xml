@@ -4,7 +4,10 @@
   Fichier      : bg_toggle.xml
   Description  : Interrupteur On/Off en pilule : degrade des boutons quand il est actif, verre quand il est coupe.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_checked="true">

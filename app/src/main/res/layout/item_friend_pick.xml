@@ -4,7 +4,10 @@
   Fichier      : item_friend_pick.xml
   Description  : Ligne cochable de la selection multiple d'amis a inviter (CheckedTextView).
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <CheckedTextView xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/Text.BodyMedium"

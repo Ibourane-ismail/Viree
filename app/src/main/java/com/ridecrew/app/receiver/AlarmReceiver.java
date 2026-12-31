@@ -3,7 +3,10 @@
  * Fichier      : AlarmReceiver.java
  * Description  : Recepteur de l'alarme de depart : publie une notification prioritaire avec intention plein ecran vers AlarmActivity.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.receiver;
 

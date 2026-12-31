@@ -4,7 +4,10 @@
   Fichier      : item_msg_signal.xml
   Description  : Ligne de chat : signal rapide (Need fuel, Wait for me...) affiche comme une ligne mise en evidence.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

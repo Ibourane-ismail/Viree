@@ -4,7 +4,10 @@
   Fichier      : themes.xml
   Description  : Theme pour Android 10 et plus : desactive le voile de contraste des barres systeme (elles restent transparentes).
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <resources>
     <style name="Theme.RideCrew" parent="Theme.RideCrew.Base">

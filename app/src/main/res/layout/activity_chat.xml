@@ -4,7 +4,10 @@
   Fichier      : activity_chat.xml
   Description  : Interface du chat de groupe : messages, rangee de signaux rapides (puces) et champ de saisie.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"

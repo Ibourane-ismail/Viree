@@ -4,7 +4,10 @@
   Fichier      : menu_home.xml
   Description  : Menu d'options de l'ecran d'accueil : planifier une sortie, actualiser, ouvrir les reglages.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item

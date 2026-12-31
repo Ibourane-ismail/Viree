@@ -4,7 +4,10 @@
   Fichier      : activity_history.xml
   Description  : Interface de l'historique : totaux (TableLayout), sorties passees, trace sur la carte et notation de la derniere route.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"

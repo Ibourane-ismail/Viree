@@ -4,7 +4,10 @@
   Fichier      : screen_exit.xml
   Description  : Ecran recouvert (facon iOS) : il recule de 30 % vers la gauche en s'assombrissant legerement.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
     android:interpolator="@interpolator/ios_ease">

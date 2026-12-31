@@ -4,7 +4,10 @@
   Fichier      : activity_alarm.xml
   Description  : Interface de l'alarme de depart (ConstraintLayout) : TIME TO RIDE, heure 84sp, statuts des membres, glisser pour confirmer.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

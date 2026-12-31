@@ -4,7 +4,10 @@
   Fichier      : activity_auth.xml
   Description  : Interface de connexion et d'inscription (nom, pseudo, telephone +212, email, mot de passe, note de confidentialite).
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

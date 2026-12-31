@@ -3,7 +3,10 @@
  * Fichier      : RideDao.java
  * Description  : Requetes SQL des sorties et de leurs membres.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.data;
 

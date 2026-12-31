@@ -4,7 +4,10 @@
   Fichier      : bg_glass.xml
   Description  : Surface en verre : remplissage translucide, bord fin clair et reflet de 1dp sur le haut.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>

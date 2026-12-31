@@ -3,7 +3,10 @@
  * Fichier      : HistoryEntry.java
  * Description  : Modele et table « history » : une sortie terminee de l'historique (distance, duree, vitesse max, trace, note).
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.model;
 

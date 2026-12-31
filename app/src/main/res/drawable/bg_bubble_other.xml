@@ -4,7 +4,10 @@
   Fichier      : bg_bubble_other.xml
   Description  : Bulle de chat des autres membres : verre, coins de 22dp, coin bas gauche resserre.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="@color/glass_edge" />

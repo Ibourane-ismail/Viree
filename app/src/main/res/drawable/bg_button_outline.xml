@@ -4,7 +4,10 @@
   Fichier      : bg_button_outline.xml
   Description  : Bouton secondaire (fantome) en pilule : verre translucide avec bord clair, sans degrade.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_pressed="true">

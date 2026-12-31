@@ -3,7 +3,10 @@
  * Fichier      : BottomNav.java
  * Description  : Barre de navigation du bas (Rides, Chats, Map, Profile) : bulle de selection qui glisse d'un onglet a l'autre, navigation par Intent.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.util;
 

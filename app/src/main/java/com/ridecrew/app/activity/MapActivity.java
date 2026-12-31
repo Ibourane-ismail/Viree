@@ -3,7 +3,10 @@
  * Fichier      : MapActivity.java
  * Description  : Ecran de l'onglet Map : carte stylisee avec la route et les membres de la prochaine sortie.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.activity;
 

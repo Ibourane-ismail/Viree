@@ -4,7 +4,10 @@
   Fichier      : themes.xml
   Description  : Theme de l'application (Android 8.0). Les versions plus recentes ajoutent des attributs dans values-v27 et values-v29.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <resources>
     <style name="Theme.RideCrew" parent="Theme.RideCrew.Base" />

@@ -4,7 +4,10 @@
   Fichier      : activity_profile.xml
   Description  : Interface du profil motard : nom, ville, moto, autonomie, liens vers contacts, amis, historique, reglages, deconnexion.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"

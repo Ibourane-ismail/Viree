@@ -4,7 +4,10 @@
   Fichier      : item_ride.xml
   Description  : Ligne de ride (invitation, sortie a venir ou conversation) : titre, details et boutons Accept/Decline optionnels.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

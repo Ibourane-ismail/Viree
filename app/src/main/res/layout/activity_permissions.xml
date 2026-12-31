@@ -4,7 +4,10 @@
   Fichier      : activity_permissions.xml
   Description  : Interface des permissions : explication, statut de chacune et demande pas a pas.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"

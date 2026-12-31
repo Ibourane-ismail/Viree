@@ -4,7 +4,10 @@
   Fichier      : bg_dialog.xml
   Description  : Fond des boites de dialogue et des menus : verre sombre presque opaque, coins de 32dp.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="@color/dialog_fill" />

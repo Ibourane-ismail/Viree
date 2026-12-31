@@ -4,7 +4,10 @@
   Fichier      : menu_details.xml
   Description  : Menu d'options du detail d'une sortie : reprogrammer, ouvrir le chat, simuler un depart proche (demo).
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item

@@ -3,7 +3,10 @@
  * Fichier      : ContactAdapter.java
  * Description  : Adaptateur (ArrayAdapter) de la liste des contacts d'urgence, avec menu contextuel par ligne.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.adapter;
 

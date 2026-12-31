@@ -4,7 +4,10 @@
   Fichier      : screen_pop_exit.xml
   Description  : Retour en arriere (facon iOS) : l'ecran courant repart vers la droite.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
     android:interpolator="@interpolator/ios_ease">

@@ -3,7 +3,10 @@
  * Fichier      : AppDatabase.java
  * Description  : Base de donnees SQLite de l'application (Room) : tables et acces aux DAO.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.data;
 

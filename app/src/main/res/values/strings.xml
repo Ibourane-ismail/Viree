@@ -4,7 +4,10 @@
   Fichier      : strings.xml
   Description  : Tous les textes de l'application, en français, centralisés ici (une section par écran).
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <resources>
     <string name="app_name" translatable="false">Viree</string>

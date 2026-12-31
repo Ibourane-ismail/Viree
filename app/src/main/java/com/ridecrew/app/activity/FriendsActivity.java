@@ -3,7 +3,10 @@
  * Fichier      : FriendsActivity.java
  * Description  : Ecran Amis : recherche exacte, demandes, liste d'amis, Block / Report par PopupMenu et AlertDialog.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.activity;
 

@@ -4,7 +4,10 @@
   Fichier      : item_msg_other.xml
   Description  : Ligne de chat : message d'un autre membre, a gauche, avec son nom en rose poudre et l'heure.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

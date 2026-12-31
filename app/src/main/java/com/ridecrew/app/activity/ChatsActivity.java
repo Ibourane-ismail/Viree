@@ -3,7 +3,10 @@
  * Fichier      : ChatsActivity.java
  * Description  : Ecran de l'onglet Chats : liste des conversations (ListView + ArrayAdapter) et ouverture d'un chat par Intent.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.activity;
 

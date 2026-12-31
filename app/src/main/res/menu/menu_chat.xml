@@ -4,7 +4,10 @@
   Fichier      : menu_chat.xml
   Description  : Menu d'options du chat : ouvrir le detail de la sortie, partager le point de rendez-vous.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item

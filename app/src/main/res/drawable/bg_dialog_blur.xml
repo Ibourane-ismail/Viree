@@ -4,7 +4,10 @@
   Fichier      : bg_dialog_blur.xml
   Description  : Fond de dialogue plus transparent, applique seulement quand le flou d'arriere-plan est reellement actif.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="@color/dialog_fill_blur" />

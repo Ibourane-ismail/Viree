@@ -4,7 +4,10 @@
   Fichier      : themes.xml
   Description  : Theme pour Android 8.1 et plus : l'application s'etend aussi sous l'encoche de l'ecran.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <resources>
     <style name="Theme.RideCrew" parent="Theme.RideCrew.Base">

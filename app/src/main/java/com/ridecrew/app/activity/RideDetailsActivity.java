@@ -3,7 +3,10 @@
  * Fichier      : RideDetailsActivity.java
  * Description  : Detail d'une sortie : rendez-vous, route, membres et roles, serre-file, reprogrammation, depart et sortie du groupe.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.activity;
 

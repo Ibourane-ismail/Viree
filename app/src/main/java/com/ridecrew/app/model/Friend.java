@@ -3,7 +3,10 @@
  * Fichier      : Friend.java
  * Description  : Modele et table « friends » : un motard (nom, nom d'utilisateur, ville, telephone) avec son etat de relation.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.model;
 

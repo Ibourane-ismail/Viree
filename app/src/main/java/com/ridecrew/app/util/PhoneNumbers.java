@@ -3,7 +3,10 @@
  * Fichier      : PhoneNumbers.java
  * Description  : Normalisation des numeros de telephone, pour comparer 0612..., +212 6 12... et 00212...
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.util;
 

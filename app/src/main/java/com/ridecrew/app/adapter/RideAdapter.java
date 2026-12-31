@@ -3,7 +3,10 @@
  * Fichier      : RideAdapter.java
  * Description  : Adaptateur (ArrayAdapter) des sorties, en trois variantes : invitation, sortie a venir, conversation.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.adapter;
 

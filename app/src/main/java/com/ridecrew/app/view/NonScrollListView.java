@@ -3,7 +3,10 @@
  * Fichier      : NonScrollListView.java
  * Description  : ListView qui prend toute sa hauteur, pour l'utiliser dans un ScrollView sans defilement imbrique.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.view;
 

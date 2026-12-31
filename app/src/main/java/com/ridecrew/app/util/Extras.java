@@ -3,7 +3,10 @@
  * Fichier      : Extras.java
  * Description  : Constantes des cles utilisees avec putExtra() / getStringExtra() entre les activites.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.util;
 

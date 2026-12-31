@@ -4,7 +4,10 @@
   Fichier      : popup_signals.xml
   Description  : Menu contextuel des signaux rapides pendant la sortie : Need fuel, Wait for me, Running late, Breakdown.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item

@@ -4,7 +4,10 @@
   Fichier      : bg_bubble_own.xml
   Description  : Bulle de chat de l'utilisateur : aplat bordeaux, coins de 22dp, coin bas droit resserre.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="@color/bubble_own" />

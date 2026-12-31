@@ -3,7 +3,10 @@
  * Fichier      : RouteOptionAdapter.java
  * Description  : Adaptateur des routes candidates : distance, duree, raison du choix et mise en evidence de la route selectionnee.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.adapter;
 

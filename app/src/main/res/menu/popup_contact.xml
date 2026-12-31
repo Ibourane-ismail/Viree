@@ -4,7 +4,10 @@
   Fichier      : popup_contact.xml
   Description  : Menu contextuel (PopupMenu) d'un contact d'urgence : definir comme principal, supprimer.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item

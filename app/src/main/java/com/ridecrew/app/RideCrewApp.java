@@ -3,7 +3,10 @@
  * Fichier      : RideCrewApp.java
  * Description  : Classe Application : ouvre la base de donnees, cree le canal de notification « Alarmes » et programme les alarmes au demarrage.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app;
 

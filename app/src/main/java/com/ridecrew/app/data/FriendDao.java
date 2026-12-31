@@ -3,7 +3,10 @@
  * Fichier      : FriendDao.java
  * Description  : Requetes SQL des amis, demandes, motards bloques et de l'annuaire.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.data;
 

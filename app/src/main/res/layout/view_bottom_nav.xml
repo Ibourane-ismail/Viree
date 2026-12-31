@@ -4,7 +4,10 @@
   Fichier      : view_bottom_nav.xml
   Description  : Barre de navigation flottante en verre : quatre onglets (icones seules) et une bulle de selection qui glisse sous l icone active.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/bottomNav"

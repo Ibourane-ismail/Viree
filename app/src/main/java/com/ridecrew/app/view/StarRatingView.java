@@ -3,7 +3,10 @@
  * Fichier      : StarRatingView.java
  * Description  : Note de 1 a 5 etoiles dessinee par l'application (pas de RatingBar systeme) : toucher une etoile pour noter.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.view;
 

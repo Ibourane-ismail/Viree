@@ -3,7 +3,10 @@
  * Fichier      : Member.java
  * Description  : Modele et table « members » : un membre d'une sortie avec son role (leader, serre-file, membre) et son statut.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.model;
 

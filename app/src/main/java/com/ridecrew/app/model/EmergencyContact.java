@@ -3,7 +3,10 @@
  * Fichier      : EmergencyContact.java
  * Description  : Modele et table « contacts » : un contact d'urgence (nom, telephone, contact principal).
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.model;
 

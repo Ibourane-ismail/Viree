@@ -4,7 +4,10 @@
   Fichier      : bg_row.xml
   Description  : Verre pour les lignes de liste et les cartes courtes : coins de 20dp (28dp les faisaient ressembler a des capsules).
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>

@@ -4,7 +4,10 @@
   Fichier      : bg_tile.xml
   Description  : Tuile non selectionnee (mode de route) : verre, coins de 20dp.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="@color/glass_fill" />

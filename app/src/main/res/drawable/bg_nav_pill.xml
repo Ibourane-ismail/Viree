@@ -4,7 +4,10 @@
   Fichier      : bg_nav_pill.xml
   Description  : Pastille de l'onglet actif de la barre du bas : verre clair en pilule.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="@color/glass_edge" />

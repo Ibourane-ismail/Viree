@@ -3,7 +3,10 @@
  * Fichier      : Prefs.java
  * Description  : Reglages locaux (SharedPreferences) : confidentialite, securite, duree du compte a rebours, nom et autonomie de la moto.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.util;
 

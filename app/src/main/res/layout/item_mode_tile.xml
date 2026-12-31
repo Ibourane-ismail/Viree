@@ -4,7 +4,10 @@
   Fichier      : item_mode_tile.xml
   Description  : Tuile d'un mode de route (Fastest, Mountain...) : libelle et courte description, fond change si selectionnee.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="0dp"

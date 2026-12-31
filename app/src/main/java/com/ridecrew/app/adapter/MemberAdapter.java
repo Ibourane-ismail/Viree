@@ -3,7 +3,10 @@
  * Fichier      : MemberAdapter.java
  * Description  : Adaptateur des membres d'une sortie : nom, role, statut et menu du leader pour choisir le serre-file.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.adapter;
 

@@ -4,7 +4,10 @@
   Fichier      : item_friend.xml
   Description  : Ligne de la liste d'amis : avatar (initiale), nom, pseudo, ville, reponse a une demande et bouton de menu contextuel.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

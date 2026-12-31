@@ -4,7 +4,10 @@
   Fichier      : bg_card.xml
   Description  : Carte : alias de la surface en verre (bg_glass), coins de 28dp.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@drawable/bg_glass" />

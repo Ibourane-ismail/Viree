@@ -3,7 +3,10 @@
  * Fichier      : BootReceiver.java
  * Description  : Reprogramme les alarmes de depart apres le redemarrage du telephone ou l'autorisation des alarmes exactes.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.receiver;
 

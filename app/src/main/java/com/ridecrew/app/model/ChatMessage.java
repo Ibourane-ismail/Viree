@@ -3,7 +3,10 @@
  * Fichier      : ChatMessage.java
  * Description  : Modele et table « messages » : un message du chat de groupe (texte, signal rapide ou message systeme).
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.model;
 

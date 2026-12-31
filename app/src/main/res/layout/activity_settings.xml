@@ -4,7 +4,10 @@
   Fichier      : activity_settings.xml
   Description  : Interface "Privacy and maps" : confidentialite, cartes hors ligne, securite, compte a rebours, section debug.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"

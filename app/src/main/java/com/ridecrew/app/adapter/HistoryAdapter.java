@@ -3,7 +3,10 @@
  * Fichier      : HistoryAdapter.java
  * Description  : Adaptateur de l'historique : titre, mode, distance, duree et vitesse maximale, avec la ligne choisie mise en evidence.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.adapter;
 

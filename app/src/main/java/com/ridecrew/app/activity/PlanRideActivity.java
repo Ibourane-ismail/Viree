@@ -3,7 +3,10 @@
  * Fichier      : PlanRideActivity.java
  * Description  : Ecran de planification d'une sortie : DatePickerDialog, TimePickerDialog, Spinner, autocompletion, mode de route, invitations.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.activity;
 

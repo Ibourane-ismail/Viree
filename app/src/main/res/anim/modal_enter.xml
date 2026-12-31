@@ -4,7 +4,10 @@
   Fichier      : modal_enter.xml
   Description  : Ouverture d'un ecran plein ecran (alarme, crash) : il monte depuis le bas comme une feuille iOS.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
     android:interpolator="@interpolator/ios_ease">

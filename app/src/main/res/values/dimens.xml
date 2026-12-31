@@ -4,7 +4,10 @@
   Fichier      : dimens.xml
   Description  : Dimensions du design system : rayons, hauteurs minimales (48dp), tailles de texte.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <resources>
     <dimen name="radius_card">28dp</dimen>

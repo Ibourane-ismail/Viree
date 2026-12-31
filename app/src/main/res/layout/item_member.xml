@@ -4,7 +4,10 @@
   Fichier      : item_member.xml
   Description  : Ligne d'un membre de la sortie : nom et role, statut, et bouton pour nommer le serre-file (leader seulement).
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

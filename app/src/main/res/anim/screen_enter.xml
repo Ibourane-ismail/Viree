@@ -4,7 +4,10 @@
   Fichier      : screen_enter.xml
   Description  : Ouverture d'un ecran (facon iOS) : le nouvel ecran glisse depuis la droite sur toute la largeur.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
     android:interpolator="@interpolator/ios_ease">

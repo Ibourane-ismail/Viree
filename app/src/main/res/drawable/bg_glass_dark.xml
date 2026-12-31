@@ -4,7 +4,10 @@
   Fichier      : bg_glass_dark.xml
   Description  : Verre fonce presque opaque pour les cartes posees sur une carte : le trace et les points ne transparaissent plus.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>

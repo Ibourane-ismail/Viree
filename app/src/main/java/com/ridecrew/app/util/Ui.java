@@ -3,7 +3,10 @@
  * Fichier      : Ui.java
  * Description  : Petits utilitaires d'interface : Toast, conversion dp -> pixels, texte de statut des membres.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.util;
 

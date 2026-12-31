@@ -3,7 +3,10 @@
  * Fichier      : SettingsActivity.java
  * Description  : Reglages « Confidentialité et cartes » : interrupteurs, Spinner du compte a rebours, cache cartes, signalement et outils de debug.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.activity;
 

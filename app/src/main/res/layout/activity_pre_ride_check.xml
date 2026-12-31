@@ -4,7 +4,10 @@
   Fichier      : activity_pre_ride_check.xml
   Description  : Interface de verification avant depart : meteo (TableLayout), batterie, carburant, equipement (CheckBox), detection de crash.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"

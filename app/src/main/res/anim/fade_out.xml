@@ -4,7 +4,10 @@
   Fichier      : fade_out.xml
   Description  : Fondu rapide (150 ms) a la fermeture, utilise pour passer d'un onglet de la barre du bas a un autre.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <alpha xmlns:android="http://schemas.android.com/apk/res/android"
     android:duration="150"

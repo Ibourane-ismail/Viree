@@ -4,7 +4,10 @@
   Fichier      : activity_crash.xml
   Description  : Interface d'alerte de crash : titre, cause, compte a rebours 88sp, glisser "I'm okay", bouton "Send help now".
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

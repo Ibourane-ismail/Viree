@@ -3,7 +3,10 @@
  * Fichier      : AlarmScheduler.java
  * Description  : Programme et annule l'alarme de depart de chaque sortie avec AlarmManager.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.util;
 

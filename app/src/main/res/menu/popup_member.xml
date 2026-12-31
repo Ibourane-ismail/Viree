@@ -4,7 +4,10 @@
   Fichier      : popup_member.xml
   Description  : Menu contextuel (PopupMenu) d'un membre : le nommer serre-file (dernier motard) ou lui retirer ce role.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item

@@ -3,7 +3,10 @@
  * Fichier      : HistoryDao.java
  * Description  : Requetes SQL de l'historique des sorties.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.data;
 

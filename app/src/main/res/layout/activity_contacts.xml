@@ -4,7 +4,10 @@
   Fichier      : activity_contacts.xml
   Description  : Interface des contacts d'urgence : liste (1 a 5), ajout manuel ou depuis le telephone, SMS de secours, infos medicales.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/root"

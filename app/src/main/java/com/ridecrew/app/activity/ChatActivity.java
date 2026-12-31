@@ -3,7 +3,10 @@
  * Fichier      : ChatActivity.java
  * Description  : Chat de groupe d'une sortie : messages, signaux rapides, menu d'options, et cycle de vie de l'activite (onStart a onDestroy).
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.activity;
 

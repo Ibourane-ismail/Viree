@@ -3,7 +3,10 @@
  * Fichier      : MessageDao.java
  * Description  : Requetes SQL des messages du chat.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.data;
 

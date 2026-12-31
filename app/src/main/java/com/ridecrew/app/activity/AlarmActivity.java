@@ -3,7 +3,10 @@
  * Fichier      : AlarmActivity.java
  * Description  : Alarme "TIME TO RIDE" plein ecran sur l'ecran verrouille : sonnerie, statuts des membres, glisser pour confirmer.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.activity;
 

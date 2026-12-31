@@ -3,7 +3,10 @@
  * Fichier      : PreRideCheckActivity.java
  * Description  : Verification avant depart : meteo fictive, niveau de batterie reel, autonomie, equipement coche et statut du detecteur de crash.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.activity;
 

@@ -3,7 +3,10 @@
  * Fichier      : HistoryActivity.java
  * Description  : Historique des sorties : totaux, liste, trace sur la carte de la sortie choisie, et notation de la derniere route.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.activity;
 

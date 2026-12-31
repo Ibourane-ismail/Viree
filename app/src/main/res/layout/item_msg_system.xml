@@ -4,7 +4,10 @@
   Fichier      : item_msg_system.xml
   Description  : Ligne de chat : message systeme centre (par exemple "Sara a rejoint le groupe").
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/msgText"

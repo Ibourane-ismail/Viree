@@ -3,7 +3,10 @@
  * Fichier      : RideWithMembers.java
  * Description  : Resultat de requete Room : une sortie et ses membres.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.data;
 

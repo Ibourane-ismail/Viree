@@ -4,7 +4,10 @@
   Fichier      : bg_circle_accent.xml
   Description  : Pastille ronde bordeaux utilisee pour les avatars (initiale du prenom).
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
     <solid android:color="@color/selected_bg" />

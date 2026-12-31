@@ -3,7 +3,10 @@
  * Fichier      : FakeData.java
  * Description  : Donnees d'exemple de la base (amis, contacts, sorties, messages, historique) et routes fictives.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.data;
 

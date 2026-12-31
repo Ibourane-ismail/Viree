@@ -3,7 +3,10 @@
  * Fichier      : Motion.java
  * Description  : Animations de l'application (inspirees de Framer Motion) : ressorts, entree en cascade, appui, rebond, pulsation.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.util;
 

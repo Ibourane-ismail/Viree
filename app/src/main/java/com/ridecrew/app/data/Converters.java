@@ -3,7 +3,10 @@
  * Fichier      : Converters.java
  * Description  : Conversions Room : listes de textes et traces (float[]) enregistrees dans une colonne texte.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.data;
 

@@ -3,7 +3,10 @@
  * Fichier      : RideMapView.java
  * Description  : Vue personnalisee de carte : routes qui se tracent, motards qui glissent, point de l'utilisateur pulsant, epingle.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.view;
 

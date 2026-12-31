@@ -3,7 +3,10 @@
  * Fichier      : HomeActivity.java
  * Description  : Ecran d'accueil (onglet Rides) : prochaine sortie, invitations (Accept/Decline) et sorties a venir.
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.activity;
 

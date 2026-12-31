@@ -4,7 +4,10 @@
   Fichier      : activity_route_preview.xml
   Description  : Interface d'apercu des routes : carte avec trois routes, cartes explicatives, alerte carburant, bouton "Use this route".
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

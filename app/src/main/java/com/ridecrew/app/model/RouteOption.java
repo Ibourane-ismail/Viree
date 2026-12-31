@@ -3,7 +3,10 @@
  * Fichier      : RouteOption.java
  * Description  : Modele : une route candidate (distance, duree, explication du choix, trace normalisee).
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.model;
 

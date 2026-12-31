@@ -4,7 +4,10 @@
   Fichier      : item_setting_toggle.xml
   Description  : Ligne de reglage : titre, explication et interrupteur On/Off en pilule.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

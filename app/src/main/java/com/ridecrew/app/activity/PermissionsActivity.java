@@ -3,7 +3,10 @@
  * Fichier      : PermissionsActivity.java
  * Description  : Ecran des permissions : explique et demande chacune (localisation, notifications, SMS, alarmes exactes, plein ecran, batterie).
  * Responsable(s) :
- *   - Nom Prénom
+ *   - Soulaimane Toufiq
+ *   - Mohamed Reda Meskine
+ *   - Ismail Ibourane
+ *   - Mhamed Bentoumia
  */
 package com.ridecrew.app.activity;
 

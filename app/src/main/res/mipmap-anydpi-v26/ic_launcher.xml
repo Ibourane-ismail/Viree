@@ -4,7 +4,10 @@
   Fichier      : ic_launcher.xml
   Description  : Icone adaptative du lanceur : motard et route sur fond bordeaux (icone fournie par le groupe), avec calque monochrome pour les icones thematiques.
   Responsable(s) :
-    - Nom Prénom
+    - Soulaimane Toufiq
+    - Mohamed Reda Meskine
+    - Ismail Ibourane
+    - Mhamed Bentoumia
 -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/primary_pressed" />
